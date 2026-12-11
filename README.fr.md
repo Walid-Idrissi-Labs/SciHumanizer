@@ -4,7 +4,9 @@
 
 SciHumanizer est un skill pour Claude qui écrit et réécrit des textes en français et en anglais de façon qu'ils ne se lisent plus comme des textes de machine, puis vérifie son propre travail à l'aide de scripts. Nous l'avons conçu pour l'écriture scientifique et universitaire (sections d'articles, résumés, mémoires, rapports), mais son étalonnage couvre aussi les tribunes, les articles de vulgarisation et les essais.
 
-Quand un texte « fait IA », le remède habituel est une liste de mots à éviter. Les travaux sur lesquels le projet s'appuie montrent pourquoi une telle liste ne suffit pas : selon l'une des études, un détecteur atteignait encore un score F1 de 99,5 sur des textes produits avec des consignes de style comme « écris à la manière d'un lycéen ». Ce qui trahit la prose des modèles relève surtout de la statistique : la grammaire, la longueur des phrases, la proportion de noms propres et de chiffres, autant de traits que personne ne voit en relisant un brouillon. Le skill les mesure donc. Un analyseur compare chaque brouillon à des textes humains de même langue, de même registre et de même longueur. Un registre des faits vérifie ensuite qu'aucun chiffre, aucune citation, aucune négation ni aucune réserve n'a changé en route, tandis qu'un contrôle de longueur refuse qu'un nombre de mots soit atteint par du remplissage.
+Quand un texte « fait IA », le remède habituel est une liste de mots à éviter. Les travaux sur lesquels le projet s'appuie montrent pourquoi une telle liste ne suffit pas : selon l'une des études, un détecteur atteignait encore un score F1 de 99,5 sur des textes produits avec des consignes de style comme « écris à la manière d'un lycéen ». Ce qui trahit la prose des modèles relève en partie de la statistique : la grammaire, la longueur des phrases, la proportion de noms propres et de chiffres, autant de traits que personne ne voit en relisant un brouillon. Le skill les mesure donc. Un analyseur compare chaque brouillon à des textes humains de même langue, de même registre et de même longueur. Un registre des faits vérifie ensuite qu'aucun chiffre, aucune citation, aucune négation ni aucune réserve n'a changé en route, tandis qu'un contrôle de longueur refuse qu'un nombre de mots soit atteint par du remplissage.
+
+Le reste tient à ce qu'un lecteur exercé remarque et qu'aucun comptage ne saisit. Un modèle traite tous les points attendus dans l'ordre attendu, il explique ce qu'il vient de montrer et il isole ses idées dans des phrases bien nettes. La version 3 a été construite sur ce constat, après que des textes qui passaient tous les contrôles statistiques de la version 2 ont été reconnus presque à chaque fois par un lecteur à l'aveugle. Avant d'écrire, le skill établit donc le plan du texte et lit quelques passages humains du même registre, fournis avec lui. Une fois le brouillon mesuré, chaque phrase qui annonce, encadre ou résume doit être rattachée à un fait de la source, faute de quoi elle disparaît. Pour finir, un lecteur neuf, qui ne connaît ni le brouillon ni le skill, note celui-ci parmi de vrais extraits humains sans savoir lequel est lequel.
 
 Cette page n'est qu'un résumé : les résultats complets, la méthode et les limites figurent dans le [README anglais](README.md), et le catalogue des habitudes propres au français dans [`references/french.md`](references/french.md).
 
@@ -41,6 +43,20 @@ Pour le français, l'étalonnage repose sur 747 textes humains antérieurs à 20
 | Noms propres, sigles et chiffres, en % des tokens | 5,26 | 1,55 | 1,48 |
 | Adverbes en *-ment*, en % des tokens | 0,84 | 1,70 | 1,70 |
 | Parenthèses pour 1 000 mots | 6,68 | 0 | 2,20 |
+
+## Ce qu'un lecteur en perçoit
+
+Nous avons réduit à l'état de notes douze passages humains publiés avant 2020, dont trois en français, puis demandé à deux modèles de les récrire à partir de ces notes, sans le skill, avec la version 2 et avec la version 3. Des lecteurs neufs, eux-mêmes des modèles, ont ensuite noté de 0 à 100 la probabilité que chaque texte ait été écrit par un modèle, sans savoir d'où il venait. Le tableau donne les moyennes du plus sévère des deux lecteurs.
+
+| Texte | Petit modèle | Grand modèle |
+|---|---|---|
+| Originaux humains | 7 à 11 | 7 à 11 |
+| Sans le skill | 54 | 34 |
+| Version 2 | 47 | 32 |
+| Version 3, avant la lecture à l'aveugle | 52 | 33 |
+| Version 3, boucle complète | 36 | 26 |
+
+Le gain existe et il reste partiel. Après la boucle complète, le lecteur le plus sévère hésite davantage, mais il classe encore presque tous les textes des modèles au-dessus de presque tous les textes humains, alors que le second lecteur, qui n'avait pris aucune part à la boucle, s'en remet à peu près au hasard. Ce que les lecteurs ont pris pour humain ne pouvait pas être ajouté honnêtement, puisqu'il s'agissait d'une coquille dans un chiffre, d'une tournure familière, d'une phrase polémique ou d'une liste de journaux avec leurs dates. L'essai est par ailleurs petit (dix et quatre passages par case, une seule lecture de chacun) et aucune personne n'y a servi de juge. Le compte rendu complet se trouve dans la section 10 de [`references/calibration.md`](references/calibration.md).
 
 ## Installation
 
@@ -102,8 +118,10 @@ python3 scripts/fact_ledger.py source.md brouillon.md --facts faits.md
 ## Limites
 
 - L'étalonnage de la grille repose sur deux modèles d'une seule famille : un autre modèle peut s'écarter des textes humains selon des directions qu'elle ne pèse pas.
-- Pour le français, la prose générale courte est le cas le plus faible, puisqu'à 150 mots 22 % des textes d'IA non retouchés passent la grille, et encore 8 % à 300 mots.
-- Environ un texte humain sur sept échoue ; un score décrit donc une prose, jamais l'identité de son auteur.
+- Pour le français, la prose générale courte est le cas le plus faible, puisqu'à 150 mots 20 % des textes d'IA non retouchés passent la grille, et encore 9 % à 300 mots.
+- Environ un texte humain sur cinq échoue ; un score décrit donc une prose, jamais l'identité de son auteur.
+- Le skill réduit les indices auxquels un lecteur se fie, sans rendre un texte indiscernable d'un texte humain. La probabilité de chaque mot dépend de la façon dont un modèle échantillonne, et aucune consigne n'y change rien.
+- Le lecteur à l'aveugle est un modèle de la même famille que le rédacteur, et la limite de texture repose sur un essai de douze passages.
 - Le corpus scientifique humain provient de la médecine (PubMed Central, presque entièrement une seule revue) et des sciences humaines et sociales (OpenEdition), sans physique, chimie ni ingénierie.
 - Le skill n'a pas été essayé contre les détecteurs commerciaux et ne promet rien à leur sujet.
 - Un texte produit avec le skill est toujours un texte écrit avec l'aide d'une IA : lorsqu'une revue, une université ou un employeur demande de le déclarer, l'obligation ne change pas.

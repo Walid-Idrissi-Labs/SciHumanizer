@@ -1,8 +1,8 @@
 {
   "name": "scihumanizer",
   "displayName": "SciHumanizer",
-  "version": "2.0.0",
-  "description": "Writes or rewrites English and French prose without the measurable habits of AI text, then checks the result with scripts: style bands by language, register and length, a fact ledger, and a length check that refuses padding.",
+  "version": "3.0.0",
+  "description": "Writes or rewrites English and French prose without the measurable habits of AI text, then checks the result: style bands by language, register and length, a fact ledger, a length check that refuses padding, and a blind read against human passages.",
   "author": {
     "name": "Walid Idrissi",
     "url": "https://github.com/Walid-Idrissi-Labs"

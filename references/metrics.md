@@ -21,7 +21,9 @@ packs (`scripts/lang_en.py`, `scripts/lang_fr.py`).
 13. Compare mode
 14. Fact ledger
 15. Continuation probe
-16. Known limitations
+16. Texture, rhetorical formulas, sentences to justify
+17. Blind read
+18. Known limitations
 
 ---
 
@@ -281,7 +283,8 @@ and the measured pass rates.
 3. **Which metrics count.** A metric enters the composite when at least one AI tier separates
    from human text on it (|AUC − 0.5| ≥ 0.15, averaged over lengths). A research guard (the
    direction the literature documents as a tell) is never reversed: evidence against it only
-   removes the metric from the composite.
+   removes the metric from the composite. The eight texture metrics (§16) are scored whatever
+   their separation, with directions set by hand.
 4. **Dimension score and verdict.** The mean z of a dimension's metrics. PASS / WARN / FAIL are set
    against the distribution of that same score in human texts of the same length (at or below
    the human 75th percentile / 90th / above). One verdict per dimension, however many metrics
@@ -317,13 +320,21 @@ and the measured pass rates.
    marker words, promotional vocabulary, and names and numbers. Less of the first four and more
    of the last is not a fault. Two-sided metrics (sentence length) are already scored on both
    sides in the composite.
-9. **Long documents.** Beyond 1.35 times the longest calibrated length the text is cut into
-   equal windows of calibrated length; each window is scored against the bands for its length.
-   The document passes when the mean window composite is within the threshold, no window exceeds
-   the classic-guard allowance, and the mean over-correction is within its limit. The report
-   lists each window.
-10. `--waive DIMENSION[,DIMENSION]` removes dimensions that cannot move without fabrication (for
+9. **Gate 4: texture.** The score of the texture dimension (the mean z of its eight metrics,
+   §16) must stay within the 90th percentile of that score in out-of-fold human texts of the
+   same length. The dimension also counts in the composite like any other, but its weight there
+   is near zero, because unedited AI text does not deviate on it; the limit of its own is what
+   makes it bind. Making it a third profile of the composite was tried and rejected: the
+   threshold rose with it and twice as many unedited AI texts passed. The report prints
+   `texture X (limit Y)`.
+10. **Long documents.** Beyond 1.35 times the longest calibrated length the text is cut into
+    equal windows of calibrated length; each window is scored against the bands for its length.
+    The document passes when the mean window composite is within the threshold, no window
+    exceeds the classic-guard allowance, and the mean over-correction and the mean texture
+    score are within their limits. The report lists each window.
+11. `--waive DIMENSION[,DIMENSION]` removes dimensions that cannot move without fabrication (for
     example `specificity` when the source has no names or numbers). The report prints the waiver.
+    Waiving `texture` also lifts gate 4.
 
 The z-scores only rank texts. The error rates of the gate (how many human and AI texts pass at
 each length) are measured, not derived from a normality assumption; they are in `calibration.md`
@@ -425,7 +436,89 @@ second half next to the continuation and computes a weighted n-gram overlap as a
 The judgement is the reader's: when the fresh model made the same points in the same order,
 the paragraph only says what comes next by default.
 
-## 16. Known limitations
+## 16. Texture, rhetorical formulas, sentences to justify
+
+The measures of §2 to §10 describe a text as a bag of rates. These describe how it is cut into
+sentences and how the sentences hold together, which is where text that a model has revised
+differs from human text once the rates are in range (`calibration.md` §10). All are computed
+in `m_texture`; a text of fewer than three sentences gets none.
+
+**Texture dimension** (eight metrics, all scored, gate 4):
+
+| Metric | Definition | Tell |
+|---|---|---|
+| `very_short_share` | sentences of 6 words or fewer / sentences | high |
+| `punch_share` | sentences of 9 words or fewer that follow one of 25 or more / sentences | high |
+| `para_first_short_share` | paragraphs of 3+ sentences whose first sentence has at most 0.6 times the paragraph's mean length / such paragraphs (needs two) | high |
+| `colon_clause_per1k` | colons after a letter and before a word (a clause or a point, not a ratio, a time or a list of numbers), per 1,000 words | high |
+| `noun_link_share` | pairs of consecutive sentences sharing at least one noun lemma (nouns, proper nouns, acronyms, 3+ letters) / pairs where both have one (needs three pairs) | low |
+| `noun_repeat_share` | occurrences of noun lemmas used 3 times or more / all noun occurrences | either side |
+| `density_sd` | standard deviation over sentences (6+ tokens) of the share of content words | either side |
+| `word_len_sd` | standard deviation over sentences of the mean word length | either side |
+
+The first four are the ways of setting a point apart; the far side of each (none at all) is no
+fault and never counts as over-correction. The noun measures are what remains of cohesion when
+no parser is available: a writer who keeps to a term repeats the noun, a model that varies its
+wording or starts each sentence afresh does not. The two spreads catch plain short sentences
+alternating with dense long ones.
+
+**Rhetorical formulas dimension.** Counted in the composite only where an AI tier separates on
+them (step 3 of §11); always printed.
+
+| Metric | Definition |
+|---|---|
+| `contrast_negation_per1k` | ", not X", "not X but Y", "rather than" and their French forms, per 1,000 words |
+| `demonstrative_opener_share` | sentences opening on *this / these / such* (ce, cette, ces, un tel) + noun or adjective |
+| `generic_close_share` | paragraphs of 3+ sentences whose last sentence has no name, acronym or number although an earlier one has |
+| `corrective_framing_per1k` | a modal + a reading verb ("should not be read as", "must be understood as") |
+| `enumeration_per1k` | sentences opening on First / Second / Finally, "The first ..." |
+| `comment_relative_per1k` | ", which ..." (", ce qui ...") |
+| `animate_verb_per1k` | a verb that needs a mind (hope, seek, struggle ...) whose nearest noun to the left is not a person |
+
+Two more are computed here and scored in older dimensions: `very_long_share` (sentences of 45
+words or more, in *sentence length*) and `specific_sentence_share` (sentences holding a
+number, a proper noun or an acronym, in *specificity*).
+
+**Sentences to justify.** The report ends with up to 16 sentences, each with the reason it is
+listed and its first 170 characters. A sentence is listed when it is very short (≤ 6 words);
+short right after a long one; the short opening of its paragraph; short (≤ 9 words) with no
+name or number; an announcement of a list; a corrective framing; a sentence with a colon
+before its point; or the end of a paragraph without a name or number. The list is no score.
+It exists because writers kept such sentences while every rate was in range: Phase 5 asks for
+one line per sentence saying which fact of the source it carries, and for deletion or merging
+when it carries none.
+
+Limits: nouns are found by a tagger that is about 90% accurate, so `noun_link_share` is
+reliable for a text and not for a pair of sentences. It counts repeated nouns only; a pronoun
+or a synonym that a reader follows easily counts as no link, which is why French, where the
+pronoun is preferred, has lower bands (`french.md` §3). The bands come from recent research
+articles and web prose and move with field and period (`calibration.md` §3).
+
+## 17. Blind read
+
+`scripts/blind_read.py` (standard library only).
+
+- `exemplars --register R --lang L [--n 3] [--seed 1]` prints human passages of the register
+  from `scripts/data/exemplars.json` (32 passages published before 2020 under CC BY, CC0 or
+  CC BY-SA, each with its source), for reading before drafting.
+- `pack DRAFT --register R` cuts the draft into excerpts of about 230 words at paragraph or
+  sentence boundaries, strips headings and markup, mixes the excerpts with five human
+  exemplars of the register cut the same way, shuffles them under a seed, and writes
+  `DRAFT.blind.txt` (numbered excerpts, no labels), `DRAFT.blind.key.json` (which is which)
+  and the prompt for the reader. The reader must be a fresh subagent that has seen neither
+  the draft nor the skill; it answers in JSON with, for each excerpt, a probability from 0 to
+  100 that a model wrote it and the cues it went by.
+- `score DRAFT [REPLY]` reads the reply and the key. Verdict **READS AS HUMAN** when the mean
+  of the draft's excerpts is under 50 and no more than 10 points above the highest human
+  excerpt; otherwise **PICKED OUT**, with the reader's cues for each draft excerpt.
+
+The thresholds are conventions, set so that a draft passes when the reader places it inside
+or just above the range it gives to human text. In the benchmark the same kind of reader gave
+human originals 3 to 30 and unrevised drafts 12 to 82; 15 of 18 drafts were picked out on the
+first read. One read has a spread of about 10 points, so a draft near the limit may pass or
+fail on a second read with another seed; the skill allows two reads and reports the last one.
+
+## 18. Known limitations
 - English and French only.
 - The taggers are about 90% accurate at the level of coarse classes; noun/verb homographs are
   the main source of error in English.
@@ -434,6 +527,10 @@ the paragraph only says what comes next by default.
   "landscape" from a figurative one. Read the hits in context.
 - Padding metrics point at candidates; whether a sentence is filler is decided by the deletion
   test, which only a reader can run.
+- The texture limit rests on eight hand-chosen measures and a twelve-passage benchmark
+  (`calibration.md` §10, §12).
+- The blind reader is a model. Its verdict says how one reader of one model family scored the
+  text once.
 - The calibration covers two tiers of one model family and the human corpora listed in
   `calibration.md`. Other fields, genres or models may differ; rebuild with
   `sci_metrics.py calibrate`.

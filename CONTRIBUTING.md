@@ -9,7 +9,7 @@ The gate was calibrated on a limited set of corpora and on two models, so its bl
 - a human text, written before 2020 or certainly by hand, that fails the gate;
 - a model's unedited answer that passes it.
 
-Open an issue with the "Misjudged text" form and give the language, the register you used, the first lines of the report (the gate line and the dimension list) and, for an AI text, the model and the request. Paste the text only if you have the right to share it; otherwise a link or the report alone is enough. A single text proves little, since about one human text in seven fails by design. Several texts of the same kind that fail on the same dimension are a finding.
+Open an issue with the "Misjudged text" form and give the language, the register you used, the first lines of the report (the gate line and the dimension list) and, for an AI text, the model and the request. Paste the text only if you have the right to share it; otherwise a link or the report alone is enough. A single text proves little, since about one human text in five fails by design. Several texts of the same kind that fail on the same dimension are a finding.
 
 ## Bugs in the scripts
 

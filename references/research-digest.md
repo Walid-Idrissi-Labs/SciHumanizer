@@ -7,6 +7,13 @@ machine against the paper's text. The eleventh (Huynh & McNamara) could not be r
 publisher blocks automated access), so its numbers still come from the analysis file and are
 marked as such.
 
+Version 3.0 of the skill added a second set of about 120 papers (2019 to 2026) on what readers
+notice, on grammar and discourse, on detectors, on rewriting and style imitation, on French
+and on the norms of human research writing. Their findings are in §10. They were read in full
+by three independent readers working from the extracted text; the numbers below come from the
+readers' notes on each paper and were not checked by machine against the papers as those of
+the first set were.
+
 Evidence labels used below and in SKILL.md:
 
 - **[Strong]**: consensus across many studies (the 44-study survey)
@@ -28,8 +35,9 @@ Evidence labels used below and in SKILL.md:
 7. Languages other than English, French in particular
 8. What is not actionable at the writing level
 9. Methodological warnings the skill inherits
-10. One card per paper
-11. Corrections to the first version of this digest
+10. What a reader goes by, and what rewriting changes (second set of papers)
+11. One card per paper (first set)
+12. Corrections
 
 ---
 
@@ -111,13 +119,13 @@ Numbers are in `calibration.md`.
 | Average sentence length | "little consensus" | n/a | **Depends on the tier**: Sonnet much longer than human, Haiku shorter (§4.11) |
 | Nouns, determiners, adpositions, coordinating conjunctions | More | [Strong] (older models) | **Reversed** for adpositions and for the article `the`; nouns higher only in the Haiku tier |
 | Adverbs | Fewer | [Strong] (older models) | **Reversed**: more, above all derived adverbs in -ly / -ment |
-| Auxiliary and copula relations | More (Liao et al.; Muñoz-Ortiz et al.) | [Single] | **Reversed**: fewer forms of be / have |
-| Adjectives | Fewer in news (Muñoz-Ortiz et al.) | [Single] | **Reversed**: more |
+| Auxiliary and copula relations | More (Liao et al.; Muñoz-Ortiz et al., base models continuing a text) | [Single] | **Reversed**: fewer forms of be / have |
+| Adjectives | Fewer in news (Muñoz-Ortiz et al., base models) | [Single] | **Reversed**: more |
 | Proper nouns, first-person pronouns | Fewer | [Strong] | **Same** |
 | Nominalisation | More (Herbold et al.; Reinhart et al.) | [Strong] | **Same** as clusters (sentences with three or more); overall rate higher mainly in the Haiku tier |
 | SVO word order | Rigidly canonical; humans vary constituent order more | [Strong] | **Same** (more subject-first sentences) |
-| Phrasal coordination, **present participial clauses**, that-clauses as subjects | More (Reinhart et al., Llama 3 and GPT-4o) | [Moderate] | **Same** for participial clauses tacked on after a comma |
-| Coordination ("enumeration") | More (Strübbe et al., English / French / German) | [Single] | **Same**, weakly (lists of three) |
+| Phrasal coordination, **present participial clauses**, *that*-relatives on a subject ("the dog that bit me") | More (Reinhart et al., Llama 3 and GPT-4o: 1.9×, 5.3×, 2.6×) | [Moderate] | **Partly measured**: only participial clauses tacked on after a comma are counted, and they agree |
+| Coordination ("enumeration") | More (Strübbe et al.; Reinhart et al.; Abdulhai et al. on current models; Labbé et al. in French) | [Moderate] | **Same**, weakly: the skill counts pairs and lists of three only |
 | POS-sequence templates | More repetitive (Shaib et al.) | [Moderate] | not gated |
 | Discourse markers | Less frequent, more repetitive | [Moderate] | **Same** in English (fewer sentence-initial connectives than human scientists) |
 | Modal and epistemic markers | Fewer | [Moderate] | **Depends**: hedges slightly more frequent, but generic |
@@ -400,16 +408,18 @@ longer than the calibrated range scored in windows. The pass rates by length are
 
 - Of the 44 surveyed studies, 40 (91%) analyse English. Eleven languages appear at all: English,
   Japanese, Chinese, Spanish, Italian, Arabic, Indonesian, Russian, Urdu, French, German.
-- **French appears in one study** (Strübbe, Sidorenko & Lampe 2025: GPT-4o, o1, GPT-3.5, GPT-4;
-  news and Wikipedia articles; English, French and German). The survey reports one result from
-  it, more coordination ("enumeration") in AI text, without separating the languages.
+- **French appears in one study of the survey** (Strübbe, Sidorenko & Lampe 2025: GPT-4o, o1,
+  GPT-3.5, GPT-4; news and Wikipedia articles; English, French and German). The survey reports
+  one result from it, more coordination ("enumeration") in AI text, without separating the
+  languages, and the study translated its French texts into German before parsing them. The
+  second set of papers has more on French (§10.6).
 - Cross-language evidence is thin but consistent where it exists: the answer-length and
   vocabulary-size differences of Guo et al. hold in English and Chinese; grammatical errors are
   rarer in English AI text but present in Japanese clinical text (Yanagita et al.).
 - MAGE (English only) warns that "the applicability of the feature definitions, especially for
   lexical richness, depends on the particular language".
 
-So there is no published French fingerprint to rely on. The French register bands in this skill
+So there is no published French fingerprint of current models to rely on. The French register bands in this skill
 rest entirely on its own calibration: pre-2020 French human text (OpenEdition journals, French
 articles in PubMed Central, HAL abstracts, The Conversation France, Wikinews, Wikipedia) against
 French text from the same two model tiers. `french.md` gives the French patterns and how they
@@ -457,7 +467,157 @@ differ from the English ones.
 
 ---
 
-## 10. One card per paper
+## 10. What a reader goes by, and what rewriting changes (second set of papers)
+
+### 10.1 Readers name words and decide on structure
+
+- **Practised readers are nearly always right.** Five people who use chat models daily for
+  writing judged 300 news and magazine articles, each human one paired with a model one on the
+  same title; their majority vote was wrong on one (Russell, Karpinska & Iyyer 2025). Their
+  explanations mention vocabulary most often (53% of explanations), then sentence structure
+  (36%), grammar and punctuation (25%), originality (24%), quotes (22%), clarity (20%),
+  conclusions (13%), formality (12%), introductions (7%).
+- **Cleaning the vocabulary does not help.** When the model was given a guide built from those
+  readers' own cues and told to avoid them, vocabulary mentions fell from 57% to 42% and the
+  majority vote was still right on all 60 articles (same study). In a separate test,
+  word-level features alone separated nothing (AUROC 0.49–0.50; Shaib et al. 2025, "Measuring
+  AI slop"), and in fiction, removing clichés, exposition and purple prose span by span moved
+  detection from 95.5 to 93.9 F1 (Russell et al. 2026, StoryScope).
+- **In research prose the cue is the plan.** An expert told model-written introductions from
+  human ones with 90% accuracy and cited structure on 118 of 120 items and style on 15
+  (Sadallah, Sheikh Asadi & van der Plas 2026; 684 introductions, current models).
+- **Untrained readers go by the wrong cues** (first person, contractions, family topics read
+  as human; Jakesch, Hancock & Naaman 2023), teachers and reviewers miss a large share (Gao et
+  al. 2023; Fleckenstein et al. 2024), and feedback raises accuracy only from 55% to 65%
+  (Milička et al. 2025). A text can therefore fool a casual reader with informality. This is
+  the performative humanizing the skill forbids, and practised readers see through it.
+
+### 10.2 What a model selects
+
+- **Every expected move, in the expected order.** Model introductions contain all the moves of
+  the textbook scheme (territory, gap, present work), open on a claim that the topic matters,
+  and add a step the human author left out in 86–96% of cases; human introductions skip
+  moves, open on prior work a third of the time and return to the literature after stating the
+  gap (Sadallah et al. 2026; Lam & Nnamoko 2024 for human biology introductions). Giving the
+  model the scheme as a template made its introductions easier to catch (30 of 30 against 24
+  of 30).
+- **It explains what it has just shown and ends tidily.** Unnecessary exposition is 18% of
+  what professional editors remove from model prose and does not fall as the prose gets
+  better (Chakrabarty, Laban & Wu 2024); essays end on an open question in 24% of model texts
+  against 2.7% (Bakhshi 2026); readers name the neat or uplifting conclusion (Russell et al.
+  2025).
+- **It converges on the typical content.** On public-debate questions 65% of the main
+  arguments of human writers were unique to one writer against 3% for models (Kim et al.
+  2026, "Argument collapse"); stories by one model resemble one another far more than stories
+  by people do (similarity 83.5 against 30.3; Chakrabarty & Dhillon 2026); the only reader cue
+  that survived training with feedback was specific referents turned into general qualities
+  (Milička et al. 2025). "In the absence of original good-quality content, all LLMs are poor
+  writers" (Chakrabarty, Laban & Wu 2025).
+- **Its paragraphs share one inner order.** Support follows support in 50–55% of model
+  transitions against 30–36% for people (Kim et al. 2026); models chain elaboration where
+  people join points side by side (Kim et al. 2024, discourse motifs); part-of-speech
+  templates recur (Shaib et al. 2024, though the gap is small for scientific summaries: 88%
+  against 83%).
+- **Its rhetoric is evenly spread.** Lists of three 7.1 against 3.7 per text, questions 2.3
+  against 5.6, self-correction 0.17 against 0.40, hedges that signal complexity without
+  naming an uncertainty 0.114 against 0.057 (Bakhshi 2026, current models). "It's not X, it's
+  Y" is over-used six times (Paech et al. 2025).
+
+### 10.3 Grammar that word counts miss
+
+- Instruction-tuned models use present participial clauses 2 to 5 times as often as people
+  (5.3× for GPT-4o), *that*-relatives on a subject 2.6×, nominalisations 1.5 to 2×, phrasal
+  coordination 1.9×, and the agentless passive about half as often (Reinhart et al. 2025).
+  A 500-word sample of the target author in the prompt does not remove the profile.
+- Abstract subjects with verbs that need a mind ("the study seeks", "the framework
+  struggles"), dropped optional *that*, and word pairs unattested in human text make model
+  text harder to read, in all nine current models tested (Clark, Martin & Mahowald 2026).
+- Asked for minimal edits, current models still add adjectives and coordination (+13 to
+  +90%), remove pronouns and determiners, and neutralise stance (Abdulhai et al. 2026).
+- The compression of glue words is a habit of one model family. Other families over-use
+  *the* (Sun et al. 2025; Juzek 2026), so a draft from another model can fail in the opposite
+  direction.
+- Each text can sit inside the human range while a set of them is too uniform: the spread of
+  human texts over stylistic dimensions is about three times that of model texts (Zanotto &
+  Aroyehun 2024, 2025).
+- Em dashes are measured for current models: about 9 per 1,000 words unprompted, 0.2 when
+  plain prose is requested (Freeburg 2026; the human baseline of that paper is eight essays).
+- Marker-word lists age: flagged words fall once they are known and less visible ones rise
+  (Geng & Trotta 2025; Kobak et al. 2025).
+
+### 10.4 What interventions do
+
+| Intervention | Measured effect | Source |
+|---|---|---|
+| Describing a style in the prompt, in words or numbers | style matched in 3–7% of cases; no gain from stylometric guidance | Jemama & Kumar 2025; Gupta & Ishihara 2026 |
+| "Write like a human", a persona | surface register only, new clichés; detector miss rate changes by 1% or less | Hans et al. 2024; Rivera Soto et al. 2026 |
+| A model paraphrasing or polishing a text | moves the text **toward** model text: perplexity 14.9 → 9.3, detection rises; model text hardly changes under a model's polish, human text does | Cheng et al. 2025; Mao et al. 2024; Wu et al. 2025; Thai et al. 2025 |
+| "Elevate the word choices" | fewer false alarms from detectors, bought with ornate diction | Liang et al. 2023 |
+| One sample of the writer's prose in context | style matched in 68–95% of cases; perplexity stays at 16 against 29.5 for the human texts; the grammatical profile stays | Jemama & Kumar 2025; Reinhart et al. 2025 |
+| Two to five samples; continuing the writer's own opening | 91–100%; samples on the same topic as the draft hurt | Jemama & Kumar 2025; Wang et al. 2025 |
+| A person editing the model's draft | detector score falls in 89% of cases; the text moves toward the editor's style and stays closer to the model's; the editors kept the model's content and order | Thai et al. 2025; Baumler et al. 2026 |
+| Fine-tuning on one author's books | expert preference reverses, detection 97% → 3% | Chakrabarty, Ginsburg & Dhillon 2025 (out of reach for a skill) |
+
+Three consequences. A description of human style in a prompt does almost nothing, and the
+skill's instruments must therefore measure after drafting. A model's rewrite of a person's
+sentences is itself the signal, so sentences of the author that carry no fault are left alone.
+And what no instruction changes is how likely each word is: decoding settings move detectors
+by 30 points (Dugan et al. 2024), prompts and samples by almost nothing.
+
+### 10.5 A model cannot judge its own text
+
+A current model asked to mark "slop" agrees with professional editors at κ = 0.01 (span
+precision 0.08, recall 0.12), while the editors agree with one another on the spans (0.64 to
+0.80) (Shaib et al. 2025). Model judges of writing quality are near chance and prefer model
+text (Chakrabarty, Laban & Wu 2025). Asking the writer model whether its draft "sounds human"
+is therefore worthless. Two things remain possible: questions answerable from the text (which
+sentence states a meaning the reader already had, which paragraph holds no specific), and a
+comparative read in which a fresh reader scores the draft among human passages without
+knowing which is which. The skill's own benchmark supports the second: such a reader separated
+model texts from human ones almost perfectly (`calibration.md` §10).
+
+### 10.6 Human norms
+
+- English research articles differ by field more than one "scientific" band allows: boosters
+  9.5 per 1,000 words in electrical engineering against 5.2 in biology, self-mention 5.2 in
+  biology against 9.0 in sociology (Hyland & Jiang 2016, hand-coded, so not comparable with
+  this skill's list counts). Abstracts in biology and engineering carry 18 to 20 passives per
+  1,000 words (Jiang & Hyland 2023). "In the case of" and "on the other hand" are among the
+  commonest four-word bundles of human articles (Hyland & Jiang 2018).
+- Published abstracts are almost free of spelling errors (Barnett 2025). An error added to
+  look human would be invented and out of register.
+- French: human research French prefers *on* (4.3 per 1,000 words, about 60% of them generic)
+  to *nous* (2.9), hedges about half as much as English (3.4 against 7.1) and hardly uses
+  « suggérer » (1.6 per 100,000 words) (Fløttum 2006; Fløttum et al. 2013; Hartwell & Jacques
+  2014; Jadoulle 2026). A chat model writing French presidential speeches raised « nous » by
+  51% and coordination by 18% and gave sentence lengths a bell shape where the human ones are
+  skewed (Labbé, Labbé & Savoy 2024). Details in `french.md`.
+
+### 10.7 What this changed in the skill
+
+| Finding | Change |
+|---|---|
+| Readers decide on plan and content (10.1, 10.2) | Phase 2: a plan that keeps only what the material supports, before any sentence is written; no move template is given to the writer |
+| Explanation, tidy endings, framing (10.2) | "Sentences to justify" in the report and in Phase 5; rhetorical-formula metrics |
+| Converging on the typical (10.2) | named cases are never generalised; a paragraph without a specific is reported, never filled |
+| Descriptions do little, samples do much (10.4) | human exemplars are read before drafting; MATCH puts the writer's own prose in context |
+| A model's polish is a signal (10.4) | REWRITE leaves the author's faultless sentences alone; the ledger reports how many were kept |
+| No self-assessment (10.5) | Phase 6, the blind read |
+| Word likelihood is out of reach (10.4) | stated under Limits; no promise about detectors |
+| Field norms (10.6) | passives and stance are read against the section and the field; French hedges and pronouns revised |
+
+Not taken up, and why: a routine continuation probe on every text (it needs a second model
+call per paragraph and its bounds are not validated); bands per discipline (the hand-coded
+norms of the literature cannot be converted into this skill's list counts); counts of
+participial clauses in every position and of phrasal coordination (the tagger cannot find
+them reliably without a parser).
+
+---
+
+## 11. One card per paper (first set)
+
+The papers of the second set are listed, by topic, with a summary of each, in the `README.md`
+files of the collection the skill was revised from; §10 names the ones the skill relies on.
 
 | # | Paper | Type | What the skill takes from it |
 |---|---|---|---|
@@ -475,7 +635,7 @@ differ from the English ones.
 
 ---
 
-## 11. Corrections to the first version of this digest
+## 12. Corrections
 
 The first version was written from the analysis files alone. Reading the papers changed these points:
 
@@ -501,3 +661,27 @@ The first version was written from the analysis files alone. Reading the papers 
    contains no such result; the claim is dropped.
 11. Attack success rates from the watermark papers were quoted in one analysis file with values
    that do not match the paper's table. They are not used anywhere in this skill.
+
+The second set of papers changed these:
+
+12. **"That-clauses as subjects"** (§2.2) was a wrong label for a *that*-relative on a subject
+    ("the dog that bit me"). The row now says so, and says that participial clauses are only
+    partly measured.
+13. **Rows marked "Reversed"** for auxiliaries and adjectives compared current chat models
+    with a study of base models continuing a text (Muñoz-Ortiz et al.). Instruction tuning
+    changes the direction (Reinhart et al.), so these are two kinds of model, and the
+    literature does not contradict itself there.
+14. **"French appears in one study"** was true of the survey only (§7, §10.6).
+15. **Dashes** were called a practitioner's observation. They are now measured (§10.3).
+16. **Glue-word compression** was presented as a property of model text. It is a property of
+    the model family the skill is calibrated on (§10.3).
+17. **Argument templates** ("claim, evidence, rebuttal, conclusion") were attributed to
+    ArguGPT at second hand. The instructors quoted there say that the structure is complete,
+    the examples are listed plainly and personal experience is missing; the measured pattern
+    is that of Kim et al. 2026 (§10.2).
+18. **Hedging** was framed as a quantity in places. Older studies find fewer hedges in model
+    text, the calibration finds more; what is stable is the kind: hedges tied to no named
+    uncertainty (§10.2).
+19. **Introductions.** The earlier advice not to carry results into an introduction is
+    field-dependent: biology introductions announce the main finding in two or three
+    sentences (Lam & Nnamoko 2024).

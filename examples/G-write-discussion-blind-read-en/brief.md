@@ -1,0 +1,1 @@
+I'm writing a research paper. The file notes.md holds my working notes for the first part of the Discussion section. Please write that part, about 480 words. Plain paragraphs: no headings, no bullet lists, and no reference citations (I add them later). I have nothing beyond these notes.

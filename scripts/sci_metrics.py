@@ -663,6 +663,94 @@ def m_format(doc):
             "list_word_share": round(sum(s["n"] for s in doc.list_sentences) / n, 3), "typography": typo}
 
 
+def m_texture(doc):
+    """How the text is cut into sentences and how the sentences hold together. Text that a model has
+    revised can sit inside every human band above and still be recognised by a reader: a point set
+    apart in a very short sentence, the key noun dropped from one sentence to the next, plain short
+    sentences alternating with dense long ones, ", which ..." or a colon where a comment clause was
+    removed. These are measured against human text only (references/metrics.md, "Texture")."""
+    lp = doc.lp
+    S = doc.sentences
+    n, nw = len(S), doc.n_words or 1
+    out = {}
+    if n < 3:
+        return out
+    lens = [s["n"] for s in S]
+    short = [s["i"] for s in S if s["n"] <= 6]
+    punch = [b["i"] for a, b in zip(S, S[1:]) if a["n"] >= 25 and b["n"] <= 9]
+    nouns = [{l.lower() for l, t in zip(s["lemmas"], s["tags"]) if t in ("NOUN", "PROPN", "ACRO") and len(l) > 2} for s in S]
+    pairs = [(a, b, s["i"]) for a, b, s in zip(nouns, nouns[1:], S[1:]) if a and b]
+    loose = [i for a, b, i in pairs if not (a & b)]
+    cl = collections.Counter(l.lower() for s in S for l, t in zip(s["lemmas"], s["tags"])
+                             if t in ("NOUN", "PROPN", "ACRO") and len(l) > 2)
+    tot = sum(cl.values()) or 1
+    dens = [sum(t in CONTENT_TAGS for t in s["tags"]) / len(s["tags"]) for s in S if len(s["tags"]) >= 6]
+    wl = [mean([len(w) for w in s["toks"] if w[:1].isalpha()] or [0]) for s in S if len(s["toks"]) >= 6]
+    first_short, multi = [], 0
+    for par in doc.paragraphs:
+        if len(par) >= 3:
+            multi += 1
+            if par[0]["n"] <= 0.6 * mean([s["n"] for s in par]):
+                first_short.append(par[0]["i"])
+    dem = [s["i"] for s in S if len(s["toks"]) > 1 and s["toks"][0] in lp.DEMONSTRATIVE_OPENERS
+           and s["tags"][1] in ("NOUN", "ADJ")]
+    specific = [any(t in ("NUM", "PROPN", "ACRO") for t in s["tags"]) for s in S]
+    spec_of = dict(zip((s["i"] for s in S), specific))
+    generic_close = [par[-1]["i"] for par in doc.paragraphs if len(par) >= 3 and not spec_of.get(par[-1]["i"])
+                     and any(spec_of.get(s["i"]) for s in par[:-1])]
+    enum = [s["i"] for s in S if re.search(lp.ENUMERATION_OPENER, s["norm"].lstrip("\"'“«( "))]
+    framing = [[s["i"], m.group(0)] for s in S for m in re.finditer(lp.CORRECTIVE_FRAMING, s["norm"])]
+    # a verb that needs a mind, whose nearest noun or pronoun to the left is not a person
+    animate = []
+    for s in S:
+        for k, (lem, tag) in enumerate(zip(s["lemmas"], s["tags"])):
+            if tag != "VERB" or lem.lower() not in lp.ANIMATE_VERBS:
+                continue
+            subj = next((j for j in range(k - 1, max(-1, k - 6), -1) if s["tags"][j] in ("NOUN", "PROPN", "ACRO", "PRON")), None)
+            if subj is not None and s["tags"][subj] == "NOUN" and s["lemmas"][subj].lower() not in lp.PERSON_NOUNS \
+                    and not (k and s["toks"][k - 1] in ("to", "de", "d'", "à", "pour")):
+                animate.append([s["i"], "%s ... %s" % (s["toks"][subj], s["toks"][k])])
+    txt = doc.norm_text
+    colon = r"[^\W\d_)»\"] ?: (?=[«\"]? ?[^\W\d_])"
+    # one list of the sentences that frame, announce, set a point apart or close: the writer answers for each
+    why = collections.OrderedDict()
+    for label, ids in (("very short", short), ("short, right after a long sentence", punch),
+                       ("short opening of its paragraph", first_short),
+                       ("short, with no name or number", [s["i"] for s in S if s["n"] <= 9 and not spec_of[s["i"]]]),
+                       ("announces a list", enum), ("tells the reader how to read a result", [i for i, _ in framing]),
+                       ("colon before the point", [s["i"] for s in S if re.search(colon, s["norm"])]),
+                       ("ends its paragraph without a name or number", generic_close)):
+        for i in ids:
+            why.setdefault(i, []).append(label)
+    text_of = {s["i"]: s["text"] for s in S}
+    out.update({
+        "very_short_share": round(len(short) / n, 3),
+        "punch_share": round(len(punch) / n, 3),
+        "very_long_share": round(sum(x >= 45 for x in lens) / n, 3),
+        "noun_link_share": round(1 - len(loose) / len(pairs), 3) if len(pairs) >= 3 else None,
+        "noun_repeat_share": round(sum(v for v in cl.values() if v >= 3) / tot, 3),
+        "density_sd": round(sd(dens), 4) if len(dens) > 2 else None,
+        "word_len_sd": round(sd(wl), 3) if len(wl) > 2 else None,
+        "para_first_short_share": round(len(first_short) / multi, 3) if multi >= 2 else None,
+        "demonstrative_opener_share": round(len(dem) / n, 3),
+        "specific_sentence_share": round(sum(specific) / n, 3),
+        "generic_close_share": round(len(generic_close) / multi, 3) if multi >= 2 else None,
+        "enumeration_per1k": per_k(len(enum), nw),
+        "corrective_framing_per1k": per_k(len(framing), nw),
+        "animate_verb_per1k": per_k(len(animate), nw),
+        "contrast_negation_per1k": per_k(len(re.findall(lp.CONTRAST_NEGATION, txt)), nw),
+        "comment_relative_per1k": per_k(len(re.findall(lp.COMMENT_RELATIVE, txt)), nw),
+        "colon_clause_per1k": per_k(len(re.findall(colon, txt)), nw),
+        "short_sentences": (short + [i for i in punch if i not in short])[:12],
+        "unlinked_sentences": loose[:12],
+        "demonstrative_openers": dem[:12],
+        "generic_closes": generic_close[:12], "enumeration_openers": enum[:12],
+        "corrective_framings": framing[:12], "animate_verbs": animate[:12],
+        "to_justify": [[i, "; ".join(w), " ".join(text_of[i].split())[:170]] for i, w in sorted(why.items())][:16],
+    })
+    return out
+
+
 def m_pointers(doc):
     """Sentence- and word-level pointers for revision (not scored)."""
     lp = doc.lp
@@ -697,7 +785,7 @@ def metrics_of(doc, protect=()):
             "function_words": m_function_words(doc), "connectives": m_connectives(doc),
             "stance": m_stance(doc), "sentiment": m_sentiment(doc), "punctuation": m_punctuation(doc),
             "stock": m_stock(doc), "markers": m_markers(doc), "padding": m_padding(doc), "structure": m_structure(doc),
-            "document": m_document(doc), "format": m_format(doc), "pointers": m_pointers(doc)}
+            "document": m_document(doc), "texture": m_texture(doc), "format": m_format(doc), "pointers": m_pointers(doc)}
 
 
 def analyze_text(text, protect=(), lang=None):
@@ -828,6 +916,10 @@ def evaluate(m, calib, register, waive=(), n_words=None, lang=None):
                  human texts, so a text cannot pass by overshooting human writing. Metrics whose far
                  side is harmless (less filler, fewer stock phrases, more names and numbers) carry
                  "far_side": false in the calibration and are left out.
+    Gate 4       texture: the score of the texture dimension alone (text cut into tidy units: very
+                 short sentences, sentences that share no noun with the one before, density that
+                 jumps) must stay within the 90th percentile of human texts. Text a model wrote from
+                 notes or revised passes gate 1 and fails here (references/calibration.md, section 10).
     The z-scores only rank texts; the error rates of the gate are measured on held-out texts, not
     derived from a normality assumption (references/calibration.md)."""
     lang = lang or m.get("lang") or "en"
@@ -881,6 +973,8 @@ def evaluate(m, calib, register, waive=(), n_words=None, lang=None):
     cspec = reg.get("composite", {})
     thr = interp(cspec["threshold"], n) if cspec.get("threshold") else None
     over_thr = interp(cspec["over_threshold"], n) if cspec.get("over_threshold") else None
+    tex = gz.get("texture")
+    tex_thr = interp(cspec["texture_threshold"], n) if cspec.get("texture_threshold") else None
     dims = []
     for g, z in sorted(gz.items(), key=lambda kv: (-contrib.get(kv[0], 0.0), -kv[1])):
         gb = reg.get("groups", {}).get(g)
@@ -898,7 +992,10 @@ def evaluate(m, calib, register, waive=(), n_words=None, lang=None):
             "dimensions": dims, "classic_violations": viol, "max_classic_violations": maxv,
             "overcorrection": round(over, 3), "overcorrection_limit": round(over_thr, 3) if over_thr is not None else None,
             "overcorrected": sorted(((g, round(z, 2)) for g, z in rz.items() if z >= 1.5), key=lambda kv: -kv[1]),
-            "gate_pass": (thr is None or comp <= thr) and len(viol) <= maxv and (over_thr is None or over <= over_thr),
+            "texture": round(tex, 3) if tex is not None else None,
+            "texture_limit": round(tex_thr, 3) if tex_thr is not None else None,
+            "gate_pass": (thr is None or comp <= thr) and len(viol) <= maxv and (over_thr is None or over <= over_thr)
+                         and (tex is None or tex_thr is None or tex <= tex_thr),
             "power": {k: round(v, 3) for k, v in power.items()} if power else None,
             "calibration_note": reg.get("note", "")}
 
@@ -954,6 +1051,8 @@ def score(doc, m, calib, register, waive=(), protect=()):
     maxv = parts[0]["max_classic_violations"]
     over = mean([p["overcorrection"] for p in parts])
     over_thr = parts[0]["overcorrection_limit"]
+    texs = [p["texture"] for p in parts if p["texture"] is not None]
+    tex, tex_thr = (round(mean(texs), 3) if texs else None), parts[0]["texture_limit"]
     oc = collections.defaultdict(list)
     for p in parts:
         for g, z in p["overcorrected"]:
@@ -966,7 +1065,9 @@ def score(doc, m, calib, register, waive=(), protect=()):
             "classic_violations": sorted({v for p in parts for v in p["classic_violations"]}),
             "max_classic_violations": maxv, "overcorrection": round(over, 3), "overcorrection_limit": over_thr,
             "overcorrected": sorted(((g, round(max(v), 2)) for g, v in oc.items()), key=lambda kv: -kv[1]),
-            "gate_pass": comp <= thr and len(worst["classic_violations"]) <= maxv and (over_thr is None or over <= over_thr),
+            "texture": tex, "texture_limit": tex_thr,
+            "gate_pass": comp <= thr and len(worst["classic_violations"]) <= maxv and (over_thr is None or over <= over_thr)
+                         and (tex is None or tex_thr is None or tex <= tex_thr),
             "power": parts[0].get("power"), "calibration_note": reg.get("note", "")}
 
 
@@ -1299,12 +1400,18 @@ def render(doc, m, ev, show_sentences=False, length=None, show_all=False):
             out.append("waived dimensions (excluded from the composite; say so in the verification block): " + ", ".join(ev["waived"]))
         if ev["mode"] == "windows":
             for i, w in enumerate(ev["windows"], 1):
-                out.append("- window %d (sentences %d-%d, %d words): composite %s vs %s -> %s; highest: %s" % (
+                out.append("- window %d (sentences %d-%d, %d words): composite %s vs %s%s -> %s; highest: %s" % (
                     i, w["sentences"][0], w["sentences"][1], w["n_words"], w["composite"], w["composite_threshold"],
+                    ", texture %s vs %s" % (w["texture"], w["texture_limit"]) if w.get("texture_limit") is not None else "",
                     "PASS" if w["gate_pass"] else "FAIL",
                     ", ".join("%s %.1f" % (d["dimension"], d["z"]) for d in w["dimensions"][:3])))
         if ev.get("leans_toward"):
             out.append("closest AI profile: %s. Dimensions are listed by how much of the composite they explain: fix from the top." % ev["leans_toward"])
+        if ev.get("texture") is not None and ev.get("texture_limit") is not None:
+            out.append("texture %s (limit %s)%s" % (ev["texture"], ev["texture_limit"], (
+                " -> FAIL: the text is cut into tidy units (very short or set-apart sentences, sentences that share no noun"
+                " with the one before, density that jumps). Rewrite the paragraphs under 'Where to look' as continuous prose")
+                if ev["texture"] > ev["texture_limit"] else ""))
         if ev["classic_violations"]:
             out.append("classic tells beyond the human range (max allowed %d%s): %s" % (
                 ev["max_classic_violations"], " per window" if ev["mode"] == "windows" else "", ", ".join(ev["classic_violations"])))
@@ -1367,6 +1474,27 @@ def render(doc, m, ev, show_sentences=False, length=None, show_all=False):
         out.append("- Glue words: %d in this text (%s). Human texts of this length have about %d (most between %d and %d)." % (
             sum(lx0["glue_counts"].values()), ", ".join("%s %d" % kv for kv in lx0["glue_counts"].items()),
             round(p50 * base), round(p10 * base), round(p90 * base)))
+    tx = m.get("texture") or {}
+    if tx.get("short_sentences"):
+        out.append("- Very short sentences, or a short one right after a long one (a point set apart, or an "
+                   "announcement): " + ", ".join("s%d" % i for i in tx["short_sentences"]))
+    if tx.get("unlinked_sentences") and tx.get("noun_link_share") is not None:
+        out.append("- Sentences that share no noun with the one before (%d%% of consecutive pairs do share one): %s" % (
+            round(100 * tx["noun_link_share"]), ", ".join("s%d" % i for i in tx["unlinked_sentences"])))
+    if tx.get("generic_closes"):
+        out.append("- Paragraph endings with no name or number (is it the last substantive point, or a comment on "
+                   "the paragraph?): " + ", ".join("s%d" % i for i in tx["generic_closes"]))
+    if tx.get("corrective_framings"):
+        out.append("- Caveats phrased as reading instructions: " + ", ".join("s%d '%s'" % (i, w) for i, w in tx["corrective_framings"]))
+    if tx.get("enumeration_openers"):
+        out.append("- Announced enumerations: " + ", ".join("s%d" % i for i in tx["enumeration_openers"]))
+    if tx.get("animate_verbs"):
+        out.append("- Abstract subject with a verb that needs a mind (check each): " + ", ".join("s%d '%s'" % (i, w) for i, w in tx["animate_verbs"]))
+    if tx.get("to_justify"):
+        out.append("- Sentences to justify. Each of these frames, announces, sets a point apart or closes. For each one, name "
+                   "the fact of the source it carries; if it carries none, delete it or let its content begin the next sentence:")
+        for i, w, t in tx["to_justify"]:
+            out.append("    s%d [%s] %s" % (i, w, t))
     if pt["long_sentences"]:
         out.append("- Long / comma-chained sentences: " + ", ".join("s%d (%dw, %d commas)" % (i, w, k) for i, w, k in pt["long_sentences"]))
     if pt["compressed_sentences"]:

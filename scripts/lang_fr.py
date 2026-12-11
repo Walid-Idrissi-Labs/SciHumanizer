@@ -118,17 +118,24 @@ UNAMBIGUOUS_CONNECTIVES = {"cependant", "toutefois", "néanmoins", "pourtant", "
                            "inversement", "d'une part", "d'autre part", "notamment", "force est de constater"}
 
 # --- prise de position (Hyland 2005) [L] ----------------------------------------------------------
+# Les atténuateurs et renforçateurs les plus fréquents des articles de recherche français sont ceux de
+# Jadoulle 2026 (corpus KIAP) : sembler, considérer, paraître, susceptible, sans doute, hypothèse,
+# apparaître, certes ; montrer, constater, nécessairement, conclure, affirmer. « Suggérer » y est rare
+# (1,6 pour 100 000 mots) : il reste compté, mais « suggère que » est un calque de l'anglais.
+# Voir, savoir, penser et proposer, trop polysémiques pour un comptage par lemme, sont laissés de côté.
 HEDGES = {"lemmas": ["peut-être", "probablement", "vraisemblablement", "possiblement", "éventuellement",
                      "apparemment", "sembler", "paraître", "suggérer", "relativement", "environ",
                      "approximativement", "incertain", "plausible", "plausiblement", "présumer", "supposer",
-                     "hypothétique", "provisoirement"],
+                     "hypothétique", "provisoirement", "considérer", "susceptible", "hypothèse", "apparaître",
+                     "certes"],
           "phrases": ["sans doute", "a priori", "il se peut", "il est possible que", "il semblerait", "laisse penser",
                       "laissent penser", "tend à", "tendent à", "quelque peu", "en partie", "dans une certaine mesure",
                       "à peu près", "nous pensons", "je pense", "nous supposons", "à notre avis", "selon nous",
                       "à notre connaissance", "pas nécessairement", "pourrait", "pourraient", "semble-t-il"]}
 BOOSTERS = {"lemmas": ["clairement", "évidemment", "certainement", "assurément", "indéniablement",
                        "incontestablement", "indubitablement", "toujours", "jamais", "démontrer", "prouver",
-                       "établir", "manifestement", "nettement", "fortement", "résolument", "forcément"],
+                       "établir", "manifestement", "nettement", "fortement", "résolument", "forcément",
+                       "montrer", "constater", "nécessairement", "conclure", "affirmer"],
             "phrases": ["sans aucun doute", "sans conteste", "bien sûr", "bien entendu", "de fait",
                         "il est clair que", "il est évident que", "à l'évidence", "nul doute"]}
 ATTITUDE = {"lemmas": ["étonnamment", "curieusement", "malheureusement", "heureusement", "étrangement",
@@ -322,6 +329,37 @@ PARTICIPIAL_CLAUSE = (r", (?:tout en |en |et |)?([a-zà-ÿ]+ant)"
 PARTICIPIAL_EXCLUDE = {"pendant", "avant", "devant", "maintenant", "cependant", "pourtant", "autant", "tant", "durant",
                        "suivant", "concernant", "moyennant", "nonobstant", "auparavant", "dorénavant", "quant",
                        "étant", "important", "restant", "instant", "courant"}
+
+# --- texture : découpage en phrases et enchaînement (mêmes mesures qu'en anglais) ---------------------
+# Contraste par négation d'une alternative que personne n'avait avancée : « X, et non Y », « non pas X
+# mais Y », « plutôt que », « non seulement » [R : Russell et al. 2025 ; P : guide Wikipédia].
+CONTRAST_NEGATION = (r", (?:et |mais )?non (?:pas )?(?!seulement|plus|sans)|\bnon (?:pas )?(?:[\w'-]+[ ,]+){1,8}?mais\b|"
+                     r"\bplutôt qu(?:e\b|')|\bau lieu d(?:e\b|u\b|es\b|')|\b(?:non|pas) seulement\b|"
+                     r"\bn(?:e |')[\w'-]+ pas (?:[\w'-]+[ ,]+){1,8}?mais\b")
+# Relative qui commente toute la proposition précédente : « , ce qui suggère ... ».
+COMMENT_RELATIVE = r", ce (?:qui|que|qu'|dont)\b"
+DEMONSTRATIVE_OPENERS = {"ce", "cet", "cette", "ces", "tel", "telle", "tels", "telles"}
+# Réserve reformulée en consigne de lecture : « doit être lu comme », « ne suffit pas à établir ».
+CORRECTIVE_FRAMING = (r"\b(?:doit|doivent|devrait|devraient|peut|peuvent|ne saurait|ne sauraient|il faut|il convient d[e']) ?"
+                      r"(?:donc |ainsi |alors |aussi |plutôt |dès lors )?(?:être |se |les? |la |l')?"
+                      r"(?:considérée?s?|interprétée?s?|lue?s?|vue?s?|comprise?s?|comprendre|lire|regardée?s?|envisagée?s?|considérer|interpréter|voir) comme\b|"
+                      r"\bne (?:suffi(?:t|sent)|perme(?:t|ttent)|signifi(?:e|ent)|prouv(?:e|ent)|démontr(?:e|ent)) pas\b")
+ENUMERATION_OPENER = (r"^(?:premièrement|deuxièmement|troisièmement|d'abord|tout d'abord|ensuite|enfin|en premier lieu|en second lieu|"
+                      r"en dernier lieu),? |^l[ea] (?:premi(?:er|ère)|second|seconde|deuxième|troisième|derni(?:er|ère)) "
+                      r"(?:[\w'-]+ )?(?:est|était|concerne|tient)\b|^il y a (?:deux|trois|quatre|plusieurs) |"
+                      r"^(?:deux|trois|quatre) (?:[\w'-]+ ){1,3}(?:sont|étaient|se dégagent|s'imposent)\b")
+ANIMATE_VERBS = {"espérer", "chercher", "viser", "tenter", "vouloir", "souhaiter", "peiner", "lutter", "inviter", "ignorer",
+                 "oublier", "refuser", "exiger", "promettre", "apprendre", "enseigner", "hésiter", "oser", "affronter",
+                 "interroger", "questionner", "dialoguer", "plaider", "murmurer", "attendre", "prétendre", "ambitionner"}
+PERSON_NOUNS = {"auteur", "autrice", "chercheur", "chercheuse", "participant", "patient", "personne", "gens", "étudiant",
+                "lecteur", "médecin", "infirmier", "enseignant", "équipe", "groupe", "comité", "gouvernement",
+                "entreprise", "société", "usager", "utilisateur", "enfant", "femme", "homme", "répondant", "sujet",
+                "travailleur", "agriculteur", "famille", "parent", "tribunal", "parti", "état", "pays", "ville", "agence",
+                "ministre", "président", "citoyen", "habitant", "population", "public", "communauté", "animal", "mère",
+                "père", "salarié", "consommateur", "client", "membre", "police", "armée", "individu", "chacun", "certains",
+                "plusieurs", "beaucoup", "ceux", "celles", "qui", "on", "malade", "élève", "juge", "législateur",
+                "électeur", "collectivité", "commune", "mairie", "association", "syndicat", "direction", "laboratoire"}
+
 
 CLITIC_TAGS = {"l'": ("DET", "le"), "d'": ("ADP", "de"), "j'": ("PRON", "je"), "n'": ("ADV", "ne"),
                "s'": ("PRON", "se"), "m'": ("PRON", "me"), "t'": ("PRON", "te"), "c'": ("PRON", "c'"),

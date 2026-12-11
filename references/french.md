@@ -9,7 +9,7 @@ lists, typography, and the limits.
 1. Where the French rules come from
 2. Running the scripts on French
 3. The measured fingerprint
-4. Pattern catalog (FR-1 to FR-13)
+4. Pattern catalog (FR-1 to FR-15)
 5. Calibrated word lists
 6. Typography
 7. The fact ledger in French
@@ -19,10 +19,12 @@ lists, typography, and the limits.
 
 ## 1. Where the French rules come from
 
-None of the ten papers behind this skill gives a French fingerprint. Of the 44 studies in the
-survey, 40 analyse English, and French appears in one, which does not report the languages
-separately (research-digest §7). So every French rule here has one of three sources, marked in
-the text:
+Most research on machine text is on English: of the 44 studies in one survey, 40 analyse
+English only (research-digest §7). There is no published fingerprint of current models in
+French scientific prose, so most French rules here are measured on this skill's own corpora.
+What the literature does give is the human norm for French research articles (pronouns,
+hedging, tenses) and one stylometric study of an older model. Every French rule has one of
+four sources, marked in the text:
 
 - **[C] calibrated**: measured in this skill's own corpora. Human side: 223 French research
   articles (106 from PubMed Central, 117 from 64 OpenEdition journals in the humanities and
@@ -34,6 +36,11 @@ the text:
   guards; the calibration says whether current models show them.
 - **[P] practitioner**: commonly reported by editors and not measured here (calques from
   English, some stock phrases). Reported as pointers, never gated.
+- **[R-fr] research on French**: Fløttum and the KIAP corpus (150 French research articles in
+  medicine, economics and linguistics) for author pronouns; Jadoulle 2026 (50 French and 50
+  English linguistics articles) for hedges and boosters; Hartwell for tenses; Labbé, Labbé and
+  Savoy 2024 for an older model (ChatGPT writing French presidential speeches, so another
+  genre). Numbers are in research-digest §7.
 
 ## 2. Running the scripts on French
 
@@ -100,12 +107,21 @@ How French differs from English:
   verb-poor sentences (40 words on average, auxiliaries at a third of the human rate). The
   smaller tier switches to short declaratives (15 words on average) built on *c'est*, *mais*
   and *pas*, with human-like rates of *être* and *avoir*. A gate rebuilt without one tier lets
-  22–32% of that tier's general texts through, against 1–4% in scientific prose: for general
-  French, read the report's "closest AI profile" line and rely more on Phase 4.
+  15–22% of that tier's general texts through, against 1–3% in scientific prose: for general
+  French, read the report's "closest AI profile" line and rely more on Phases 5 and 6.
 - **The function-word marker is a single word.** Only the demonstrative *ce / cette / ces*
   passed the selection rule (twice the human rate in scientific text); see FR-5.
 - **Wordy phrases are not a model habit.** "Dans le cadre de", "au sein de", "en termes de"
   are as frequent in human academic French as in model French, or more.
+- **French repeats its nouns less.** In human French one pair of consecutive sentences in two
+  shares a noun (scientific 50%, general 43%), against three in four in English scientific
+  prose: French takes up a referent with a pronoun (*il, elle, celui-ci, en, y*) where English
+  repeats the noun. The texture measures have their own French bands, so do not force
+  repetitions to raise the number. The smaller tier's general prose is far below even the
+  French norm (15%), and 8% of its sentences have six words or fewer (human median 0).
+- **The colon is ordinary in French.** Human scientific and general texts have about 2 colons
+  that introduce a clause per 1,000 words, and one text in ten has 9 or more. The smaller
+  tier's general prose has 8.
 
 ## 4. Pattern catalog
 
@@ -203,6 +219,16 @@ almost no *nous* (0.15 / 0), a quarter to a third of the *on*, and makes "cette 
 act where the genre allows: « nous avons relié », « on observe », « il existe ». In a tribune,
 *je* and *nous* are normal. *Over-correction:* a *nous* in every sentence.
 
+The human norm [R-fr]: in the KIAP research articles *on* is the commonest of these pronouns
+(4.3 per 1,000 words, against 2.9 for *nous* and 0.5 for *je*), and French authors show
+themselves less than English or Norwegian ones; medical authors least. About 60% of these *on*
+are generic or mean the research community, with the present tense or *pouvoir* (« on sait
+que », « on peut considérer que », « on observe ») and about 20% mean the author, often in the
+future (« on verra », « on reviendra sur ce point »). So *on* is first of all the way French
+states what is known or can be seen; it is not a disguised *nous* to put in front of every
+verb. What the authors did and found is told in the passé composé (half of the verbs that
+follow an author pronoun, 60% in the body of the article).
+
 > Avant *(real)* : « En répondant à ces questions, cette étude entend contribuer à une meilleure caractérisation des déterminants spatiaux fins de la morbidité liée à la chaleur chez les personnes âgées en milieu urbain... »
 >
 > Après *(real)* : « Nous espérons ainsi mieux décrire les déterminants spatiaux fins de la morbidité liée à la chaleur chez les personnes âgées qui vivent en ville. »
@@ -233,9 +259,10 @@ larger tier half of the sentences carry three or more. *Check:* nominal-style di
 ### FR-9. Rythme et paragraphes uniformes [C]
 *Habit:* sentences of similar length in a row, and paragraphs of the same size (paragraph-length
 CV 0.42 → 0.24 / 0.21). *Check:* rhythm and paragraphs dimensions; "Uniform-length run". *Fix:*
-a short sentence where a point lands (« Mais à dix-neuf heures, elle est fermée. »), a long one
-where the reasoning needs its clauses; a short paragraph for a pivot. *Over-correction:*
-one-line paragraphs for effect; nominal sentences in a research article.
+let length follow content: a sentence that carries a claim with its reason, its condition and
+its figure is long, one that states a single fact is short, and a paragraph is as long as
+what it has to say. *Over-correction:* short sentences or one-line paragraphs placed for
+effect (see FR-14); nominal sentences in a research article.
 
 ### FR-10. Ponctuation [C] and [P]
 *Habit:* commas and full stops only. Human scientific French uses about 7 parentheses per 1,000
@@ -255,7 +282,8 @@ The deletion test of `SKILL.md` decides; these are the places to look.
   pourtant bien connue », « ..., permettant de mieux cibler... », « ..., tout en restant... »,
   « ..., en traitant de manière uniforme... ». Human median 0 per 1,000 words; 4 to 5 in the
   smaller tier's scientific text, 2 in the larger tier's general prose. Cut it, or make it a
-  sentence with a subject and a conjugated verb.
+  sentence with a subject and a conjugated verb. Turning it into « , ce qui permet de... » keeps
+  the comment and changes its form only.
 - **Annonces** [R-analogue]: « il convient de souligner que », « notons que », « il est
   important de noter que », « en d'autres termes », « comme mentionné précédemment ». Say the
   thing.
@@ -292,6 +320,45 @@ sur*), « adresser un problème » (*traiter*), « faire sens » (*avoir du sens
 *soutenir*, « digital » for *numérique*, « au final » (*finalement, en fin de compte*). Use the
 French term the field uses; a real borrowed term of art (« machine learning » in a computing
 paper that uses it) is a forced choice and stays.
+
+### FR-14. Texture : le point mis à part, l'annonce, la reprise [C]
+*Habit:* the same habits as in English (`patterns.md`, section T), most of all in text a model
+has written from notes or revised. The main point stands alone in a short sentence (« Le
+constat est clair. », « Ce n'est pas un détail. »), often after a long one or at the head of a
+paragraph. An announcement precedes the content (« Trois raisons expliquent ce résultat. »,
+« Reste une question. »). A colon reveals (« Le résultat est sans appel : ... »). A paragraph
+ends on a sentence that sums it up. Each sentence takes a new subject, and nothing takes up
+what came before. *Check:* the texture dimension and its limit; "Very short sentences",
+"Sentences sharing no noun with the one before", "Announced enumerations" and "Paragraph
+endings with no name or number" under "Where to look". *Fix:* attach the point to the sentence
+that gives its reason or its figure; delete the announcement and give the first item; take up
+the previous sentence with a pronoun or its noun (« Cette baisse... », « Elle... », « Ces
+mêmes patients... »); end the paragraph on its last fact. *Over-correction:* a demonstrative
+at the head of every sentence (FR-5); *dont* and *qui* chained into a phrase-fleuve (FR-1);
+suppressing every colon, when the French norm is about 2 per 1,000 words.
+
+> Avant : « Les capteurs ont réduit la consommation d'eau de 34 %. Le résultat est net. Mais une question demeure : le coût. »
+>
+> Après : « Les capteurs ont réduit la consommation d'eau de 34 %, mais chacun coûte 45 dollars, et l'étude ne dit pas en combien de saisons cette dépense est amortie. » *(illustrative: the figures stand for the source's own)*
+
+### FR-15. Modalisation : la dose française [R-fr]
+*Habit:* French written with English habits of caution. Human French research articles hedge
+about half as much as English ones (median 3.4 hedges per 1,000 words against 7.1) and with
+other words: *sembler* and *considérer* first, then *paraître*, *susceptible de*, *sans
+doute*, *l'hypothèse*, *penser*, *proposer*, *apparaître*, *certes*. « Suggérer » is rare (1.6
+per 100,000 words, where English *suggest* is the second commonest hedge), so « ces résultats
+suggèrent que » in every paragraph is a calque. The commonest boosters are *montrer*, *voir*,
+*savoir*, *constater*, *nécessairement*. Hedges take impersonal subjects more often than in
+English (« il semble que », « on peut considérer que »). The conditional is the ordinary
+French hedge. *Check:* stance dimension; the hedges the fact ledger lists; read for
+« suggère ». *Fix:* keep each hedge of the source at its strength (ground rule 1), in French
+form: « il semble que », « pourrait », « serait », « sans doute », « on peut penser que ».
+A negation of the source stays a verbal negation (« n'a pas modifié »), not a periphrasis
+(« est resté sans effet notable sur »). Where two facts are linked by a cause, a time or a
+concession, say so with a subordinate clause (*parce que, puisque, alors que, bien que,
+lorsque*); the older model studied in French used a quarter fewer subordinating conjunctions
+than its human counterparts and 18% more coordinating ones. *Over-correction:* removing hedges
+the evidence needs; adding « il semble » where the source is flat.
 
 ---
 
@@ -345,8 +412,9 @@ and never gates on them; the last two are for your own reading.
 - Citations: « (Dupont et al., 2019) », « Dupont et coll. (2019) », « Dupont et Martin (2019) »
   and `[12]` are compared as references, so moving a citation into the sentence is not a change.
   Month names and words such as « Figure » or « Tableau » before a year are not read as authors.
-- Hedges and boosters are counted with French lists (*pourrait, semble, suggère, probablement,
-  sans doute* ; *démontre, prouve, clairement, à l'évidence*). The conditional is the usual French
+- Hedges and boosters are counted with French lists (*pourrait, semble, paraît, susceptible,
+  probablement, sans doute, considérer* ; *montre, démontre, prouve, constater, clairement, à
+  l'évidence*). « Suggère » is counted too, because sources contain it, but see FR-15. The conditional is the usual French
   hedge: « réduirait » and « pourrait réduire » are hedged, « réduit » is not. The script does
   not parse the conditional of every verb, so check by reading that no conditional became an
   indicative.
@@ -363,8 +431,10 @@ and never gates on them; the last two are for your own reading.
   essays, legal and administrative French have other norms.
 - The AI side is two tiers of one model family. In general prose they differ so much that each
   is poorly predicted by the other (§3), so a third model may differ again.
-- Short general texts are the weakest case: at 150 words 22% of unedited AI texts pass, at 300
-  words 8% (table in `SKILL.md`).
+- Short general texts are the weakest case: at 150 words 20% of unedited AI texts pass, at 300
+  words 9% (table in `SKILL.md`).
+- The human norms marked [R-fr] come from linguistics, economics and medicine articles;
+  disciplines differ more than languages do on some features (metatext, passives).
 - Calques, register slips (*tu / vous*, familiar words in a formal text) and agreement errors
   are not measured. Read for them.
 - Texts from Québec, Belgium, Switzerland or Africa follow the same grammar; their typographic

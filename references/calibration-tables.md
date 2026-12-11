@@ -45,16 +45,28 @@ length.
 | `punctuation.punct_entropy_nodash` | punctuation | AI lower | floor | 0.08 / 0.15 | 0.337 / 0.469 / 0.611 | 0.310 / 0.333 |
 | `punctuation.per1k.parenthesis` | punctuation | AI lower | floor | 0.11 / 0.13 | 0.000 / 6.80 / 23.4 | 0.000 / 0.000 |
 | `punctuation.nonbasic_share_nodash` | punctuation | AI lower | floor, classic | 0.15 / 0.14 | 0.019 / 0.107 / 0.291 | 0.021 / 0.000 |
+| `texture.contrast_negation_per1k` | rhetorical formulas | AI higher | ceiling | 0.83 / 0.64 | 0.000 / 0.000 / 2.31 | 4.32 / 2.16 |
+| `texture.demonstrative_opener_share` | rhetorical formulas | AI higher | ceiling | 0.70 / 0.82 | 0.000 / 0.056 / 0.133 | 0.113 / 0.146 |
 | `rhythm.sent_len_cv` | rhythm | AI lower | floor, classic | 0.45 / 0.30 | 0.293 / 0.380 / 0.480 | 0.355 / 0.332 |
 | `rhythm.masd_norm` | rhythm | AI lower | floor | 0.56 / 0.34 | 0.295 / 0.448 / 0.585 | 0.457 / 0.390 |
 | `rhythm.long_share` | sentence length | both sides |  | 0.94 / 0.22 | 0.121 / 0.333 / 0.615 | 0.773 / 0.150 |
 | `punctuation.comma_per_sentence` | sentence length | both sides |  | 0.93 / 0.30 | 0.804 / 1.41 / 2.23 | 2.92 / 1.00 |
 | `rhythm.sent_len_mean` | sentence length | both sides |  | 0.92 / 0.21 | 20.8 / 26.4 / 34.7 | 41.5 / 21.9 |
+| `texture.very_long_share` | sentence length | both sides |  | 0.91 / 0.22 | 0.000 / 0.059 / 0.250 | 0.408 / 0.000 |
+| `texture.specific_sentence_share` | specificity | AI lower | floor | 0.20 / 0.12 | 0.234 / 0.571 / 0.863 | 0.321 / 0.150 |
 | `pos.specificity_pct` | specificity | AI lower | floor | 0.12 / 0.12 | 1.58 / 5.81 / 13.2 | 1.38 / 1.11 |
 | `pos.propn_pct` | specificity | AI lower | floor | 0.20 / 0.18 | 0.440 / 2.81 / 7.55 | 0.590 / 0.325 |
 | `pos.num_pct` | specificity | AI lower | floor | 0.25 / 0.21 | 0.220 / 1.30 / 4.36 | 0.455 / 0.340 |
 | `stance.self_mention_per1k` | stance | AI lower | floor | 0.43 / 0.30 | 0.000 / 4.37 / 16.5 | 3.28 / 0.000 |
 | `stance.hedges_per1k` | stance | AI higher |  | 0.58 / 0.65 | 0.000 / 6.70 / 16.9 | 8.60 / 11.2 |
+| `texture.para_first_short_share` | texture | AI higher | ceiling | 0.74 / 0.60 | 0.000 / 0.000 / 0.500 | 0.333 / 0.200 |
+| `texture.density_sd` | texture | both sides |  | 0.28 / 0.41 | 0.053 / 0.074 / 0.100 | 0.061 / 0.073 |
+| `texture.word_len_sd` | texture | both sides |  | 0.30 / 0.61 | 0.422 / 0.592 / 0.778 | 0.474 / 0.652 |
+| `texture.noun_repeat_share` | texture | both sides |  | 0.34 / 0.58 | 0.288 / 0.424 / 0.577 | 0.372 / 0.493 |
+| `texture.colon_clause_per1k` | texture | AI higher | ceiling | 0.64 / 0.45 | 0.000 / 0.000 / 2.98 | 2.19 / 0.000 |
+| `texture.noun_link_share` | texture | AI lower | floor | 0.53 / 0.40 | 0.500 / 0.750 / 1.00 | 0.800 / 0.677 |
+| `texture.punch_share` | texture | AI higher | ceiling | 0.57 / 0.52 | 0.000 / 0.000 / 0.055 | 0.000 / 0.000 |
+| `texture.very_short_share` | texture | AI higher | ceiling | 0.54 / 0.51 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `pos.verb_pct` | verb style | AI higher |  | 0.80 / 0.85 | 8.03 / 10.3 / 12.5 | 12.4 / 12.8 |
 | `structure.passive_sentence_share` | verb style | AI lower |  | 0.62 / 0.18 | 0.137 / 0.286 / 0.490 | 0.357 / 0.140 |
 | `lexical.word_len_mean` | word length | AI higher |  | 0.87 / 0.99 | 5.36 / 5.67 / 6.05 | 6.06 / 6.63 |
@@ -82,6 +94,11 @@ length.
 | `padding.metadiscourse_per1k` | padding |  | ceiling, classic | 0.49 / 0.48 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `lexical.repeated_3gram_per1k` | repetition |  | ceiling; contradicted | 0.29 / 0.40 | 6.69 / 24.2 / 62.7 | 15.3 / 18.2 |
 | `lexical.repeated_frame_share` | repetition |  | ceiling, classic | 0.40 / 0.48 | 0.000 / 0.000 / 0.143 | 0.000 / 0.000 |
+| `texture.comment_relative_per1k` | rhetorical formulas |  | ceiling; contradicted | 0.40 / 0.33 | 0.000 / 0.000 / 4.54 | 0.000 / 0.000 |
+| `texture.enumeration_per1k` | rhetorical formulas |  | ceiling | 0.44 / 0.49 | 0.000 / 0.000 / 2.27 | 0.000 / 0.000 |
+| `texture.animate_verb_per1k` | rhetorical formulas |  | ceiling | 0.47 / 0.45 | 0.000 / 0.000 / 4.53 | 0.000 / 0.000 |
+| `texture.corrective_framing_per1k` | rhetorical formulas |  | ceiling | 0.52 / 0.49 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
+| `texture.generic_close_share` | rhetorical formulas |  | ceiling | 0.52 / 0.48 | 0.000 / 0.333 / 0.900 | 0.333 / 0.250 |
 | `rhythm.uniform_run_max` | rhythm |  | ceiling, classic | 0.38 / 0.64 | 2.00 / 3.00 / 5.00 | 3.00 / 4.00 |
 | `rhythm.short_share` | sentence length |  |  | 0.53 / 0.52 | 0.000 / 0.000 / 0.111 | 0.000 / 0.044 |
 | `pos.comparative_per1k` | stance |  |  | 0.61 / 0.44 | 3.20 / 9.97 / 22.7 | 12.9 / 6.69 |
@@ -125,16 +142,27 @@ length.
 | `punctuation.punct_entropy_nodash` | punctuation | AI lower | floor | 0.06 / 0.16 | 0.327 / 0.476 / 0.581 | 0.286 / 0.330 |
 | `punctuation.nonbasic_share_nodash` | punctuation | AI lower | floor, classic | 0.09 / 0.13 | 0.000 / 0.133 / 0.269 | 0.000 / 0.000 |
 | `punctuation.per1k.parenthesis` | punctuation | AI lower | floor | 0.12 / 0.12 | 0.000 / 9.57 / 23.8 | 0.000 / 0.000 |
+| `texture.demonstrative_opener_share` | rhetorical formulas | AI higher | ceiling | 0.44 / 0.82 | 0.000 / 0.000 / 0.180 | 0.000 / 0.105 |
+| `texture.contrast_negation_per1k` | rhetorical formulas | AI higher | ceiling | 0.71 / 0.47 | 0.000 / 0.000 / 1.97 | 0.000 / 0.000 |
 | `rhythm.sent_len_cv` | rhythm | AI lower | floor, classic | 0.15 / 0.29 | 0.200 / 0.314 / 0.428 | 0.194 / 0.261 |
 | `rhythm.masd_norm` | rhythm | AI lower | floor | 0.20 / 0.33 | 0.223 / 0.353 / 0.586 | 0.244 / 0.296 |
 | `rhythm.uniform_run_max` | rhythm | AI higher | ceiling, classic | 0.54 / 0.71 | 2.00 / 3.00 / 4.00 | 3.00 / 3.00 |
 | `rhythm.sent_len_mean` | sentence length | both sides |  | 0.98 / 0.16 | 19.5 / 25.1 / 31.1 | 44.0 / 20.1 |
+| `texture.very_long_share` | sentence length | AI higher |  | 0.97 / 0.38 | 0.000 / 0.000 / 0.153 | 0.500 / 0.000 |
 | `rhythm.long_share` | sentence length | both sides |  | 0.96 / 0.12 | 0.000 / 0.286 / 0.667 | 1.00 / 0.000 |
 | `punctuation.comma_per_sentence` | sentence length | AI higher |  | 0.95 / 0.36 | 0.500 / 0.880 / 1.76 | 2.55 / 0.700 |
 | `pos.specificity_pct` | specificity | AI lower | floor | 0.10 / 0.09 | 1.62 / 4.95 / 12.8 | 0.770 / 0.245 |
+| `texture.specific_sentence_share` | specificity | AI lower | floor | 0.24 / 0.10 | 0.222 / 0.600 / 1.00 | 0.250 / 0.042 |
 | `pos.num_pct` | specificity | AI lower | floor | 0.17 / 0.18 | 0.000 / 1.18 / 3.69 | 0.000 / 0.000 |
 | `pos.propn_pct` | specificity | AI lower | floor | 0.28 / 0.20 | 0.000 / 1.54 / 5.92 | 0.495 / 0.000 |
 | `pos.comparative_per1k` | stance | AI lower |  | 0.52 / 0.31 | 0.000 / 5.38 / 15.7 | 5.34 / 0.000 |
+| `texture.noun_link_share` | texture | AI lower | floor; contradicted | 0.84 / 0.59 | 0.500 / 0.800 / 1.00 | 1.00 / 0.882 |
+| `texture.density_sd` | texture | both sides |  | 0.19 / 0.42 | 0.046 / 0.067 / 0.095 | 0.038 / 0.058 |
+| `texture.word_len_sd` | texture | both sides |  | 0.24 / 0.57 | 0.361 / 0.548 / 0.835 | 0.368 / 0.595 |
+| `texture.noun_repeat_share` | texture | both sides |  | 0.52 / 0.71 | 0.160 / 0.312 / 0.500 | 0.331 / 0.411 |
+| `texture.colon_clause_per1k` | texture | AI higher | ceiling | 0.43 / 0.52 | 0.000 / 0.000 / 5.01 | 0.000 / 0.000 |
+| `texture.very_short_share` | texture | AI higher | ceiling | 0.49 / 0.49 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
+| `texture.punch_share` | texture | AI higher | ceiling | 0.49 / 0.49 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `pos.verb_pct` | verb style | AI higher |  | 0.67 / 0.83 | 7.72 / 11.7 / 15.7 | 13.0 / 15.4 |
 | `structure.passive_sentence_share` | verb style | AI lower |  | 0.58 / 0.18 | 0.000 / 0.222 / 0.571 | 0.225 / 0.000 |
 | `lexical.word_len_mean` | word length | AI higher |  | 0.90 / 1.00 | 5.10 / 5.65 / 6.07 | 6.20 / 7.03 |
@@ -158,6 +186,10 @@ length.
 | `padding.double_hedge_per1k` | padding |  | ceiling, classic | 0.50 / 0.50 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `lexical.repeated_3gram_per1k` | repetition |  | ceiling | 0.42 / 0.43 | 0.000 / 12.3 / 42.8 | 10.2 / 12.5 |
 | `lexical.repeated_frame_share` | repetition |  | ceiling, classic | 0.47 / 0.53 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
+| `texture.comment_relative_per1k` | rhetorical formulas |  | ceiling | 0.43 / 0.37 | 0.000 / 0.000 / 9.71 | 0.000 / 0.000 |
+| `texture.animate_verb_per1k` | rhetorical formulas |  | ceiling | 0.49 / 0.55 | 0.000 / 0.000 / 6.52 | 0.000 / 0.000 |
+| `texture.enumeration_per1k` | rhetorical formulas |  | ceiling | 0.48 / 0.47 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
+| `texture.corrective_framing_per1k` | rhetorical formulas |  | ceiling | 0.50 / 0.50 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `rhythm.short_share` | sentence length |  |  | 0.38 / 0.41 | 0.000 / 0.000 / 0.125 | 0.000 / 0.000 |
 | `stance.self_mention_per1k` | stance |  | floor | 0.55 / 0.41 | 5.34 / 22.0 / 33.6 | 21.7 / 15.3 |
 | `stance.hedges_per1k` | stance |  |  | 0.48 / 0.55 | 0.000 / 0.000 / 9.96 | 0.000 / 0.000 |
@@ -203,18 +235,30 @@ length.
 | `punctuation.punct_entropy_nodash` | punctuation | AI lower | floor | 0.20 / 0.19 | 0.379 / 0.505 / 0.633 | 0.399 / 0.381 |
 | `punctuation.per1k.parenthesis` | punctuation | AI lower | floor | 0.27 / 0.35 | 0.000 / 2.14 / 8.88 | 0.000 / 0.000 |
 | `lexical.repeated_frame_share` | repetition | AI higher | ceiling, classic | 0.44 / 0.67 | 0.000 / 0.000 / 0.167 | 0.000 / 0.091 |
+| `texture.contrast_negation_per1k` | rhetorical formulas | AI higher | ceiling | 0.71 / 0.66 | 0.000 / 0.000 / 3.38 | 2.89 / 2.21 |
+| `texture.demonstrative_opener_share` | rhetorical formulas | AI higher | ceiling | 0.64 / 0.70 | 0.000 / 0.000 / 0.071 | 0.043 / 0.061 |
 | `rhythm.uniform_run_max` | rhythm | AI higher | ceiling, classic; contradicted | 0.32 / 0.66 | 2.00 / 3.00 / 4.00 | 2.00 / 4.00 |
 | `rhythm.sent_len_cv` | rhythm | AI lower | floor, classic | 0.50 / 0.34 | 0.333 / 0.442 / 0.602 | 0.442 / 0.386 |
 | `rhythm.masd_norm` | rhythm | AI lower | floor | 0.61 / 0.34 | 0.363 / 0.498 / 0.689 | 0.571 / 0.429 |
 | `rhythm.long_share` | sentence length | both sides |  | 0.87 / 0.20 | 0.048 / 0.190 / 0.438 | 0.600 / 0.083 |
 | `punctuation.comma_per_sentence` | sentence length | both sides |  | 0.85 / 0.32 | 0.670 / 1.18 / 2.00 | 2.17 / 0.870 |
 | `rhythm.sent_len_mean` | sentence length | both sides |  | 0.84 / 0.21 | 16.8 / 21.8 / 28.7 | 33.3 / 17.9 |
+| `texture.very_long_share` | sentence length | both sides |  | 0.82 / 0.29 | 0.000 / 0.000 / 0.133 | 0.231 / 0.000 |
 | `rhythm.short_share` | sentence length | AI higher |  | 0.41 / 0.65 | 0.000 / 0.111 / 0.269 | 0.062 / 0.192 |
 | `pos.specificity_pct` | specificity | AI lower | floor | 0.16 / 0.14 | 3.14 / 10.9 / 21.6 | 4.07 / 3.44 |
 | `pos.propn_pct` | specificity | AI lower | floor | 0.16 / 0.15 | 1.72 / 8.18 / 17.2 | 2.00 / 2.03 |
+| `texture.specific_sentence_share` | specificity | AI lower | floor | 0.33 / 0.16 | 0.333 / 0.733 / 0.957 | 0.562 / 0.372 |
 | `pos.num_pct` | specificity | AI lower | floor | 0.36 / 0.29 | 0.610 / 1.90 / 5.27 | 1.32 / 0.670 |
 | `pos.comparative_per1k` | stance | AI higher |  | 0.74 / 0.68 | 2.24 / 8.99 / 20.1 | 17.2 / 13.2 |
 | `stance.hedges_per1k` | stance | AI higher |  | 0.58 / 0.65 | 0.000 / 4.43 / 12.9 | 6.54 / 8.79 |
+| `texture.para_first_short_share` | texture | AI higher | ceiling | 0.81 / 0.66 | 0.000 / 0.000 / 0.500 | 0.500 / 0.250 |
+| `texture.noun_repeat_share` | texture | both sides |  | 0.45 / 0.75 | 0.139 / 0.292 / 0.445 | 0.270 / 0.444 |
+| `texture.word_len_sd` | texture | both sides |  | 0.37 / 0.75 | 0.415 / 0.573 / 0.785 | 0.484 / 0.707 |
+| `texture.density_sd` | texture | both sides |  | 0.34 / 0.59 | 0.061 / 0.086 / 0.115 | 0.075 / 0.091 |
+| `texture.colon_clause_per1k` | texture | AI higher | ceiling | 0.65 / 0.45 | 0.000 / 0.000 / 4.46 | 2.27 / 0.000 |
+| `texture.punch_share` | texture | AI higher | ceiling | 0.55 / 0.39 | 0.000 / 0.000 / 0.083 | 0.000 / 0.000 |
+| `texture.very_short_share` | texture | AI higher | ceiling | 0.45 / 0.51 | 0.000 / 0.000 / 0.125 | 0.000 / 0.000 |
+| `texture.noun_link_share` | texture | AI lower | floor | 0.54 / 0.51 | 0.200 / 0.471 / 0.750 | 0.526 / 0.515 |
 | `pos.verb_pct` | verb style | AI higher |  | 0.77 / 0.81 | 7.76 / 10.4 / 13.0 | 12.5 / 12.8 |
 | `structure.passive_sentence_share` | verb style | AI lower |  | 0.33 / 0.22 | 0.067 / 0.214 / 0.421 | 0.125 / 0.087 |
 | `lexical.word_len_mean` | word length | AI higher |  | 0.66 / 0.95 | 4.51 / 4.95 / 5.37 | 5.36 / 5.97 |
@@ -238,6 +282,11 @@ length.
 | `padding.metadiscourse_per1k` | padding |  | ceiling, classic | 0.52 / 0.47 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `padding.double_hedge_per1k` | padding |  | ceiling, classic | 0.49 / 0.49 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `lexical.repeated_3gram_per1k` | repetition |  | ceiling; contradicted | 0.32 / 0.51 | 2.23 / 11.0 / 33.9 | 6.38 / 13.3 |
+| `texture.animate_verb_per1k` | rhetorical formulas |  | ceiling | 0.64 / 0.60 | 0.000 / 0.000 / 3.25 | 2.25 / 0.000 |
+| `texture.generic_close_share` | rhetorical formulas |  | ceiling | 0.59 / 0.63 | 0.000 / 0.250 / 0.667 | 0.333 / 0.400 |
+| `texture.comment_relative_per1k` | rhetorical formulas |  | ceiling | 0.59 / 0.45 | 0.000 / 0.000 / 3.32 | 2.11 / 0.000 |
+| `texture.enumeration_per1k` | rhetorical formulas |  | ceiling | 0.49 / 0.47 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
+| `texture.corrective_framing_per1k` | rhetorical formulas |  | ceiling | 0.50 / 0.50 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `stance.attitude_per1k` | stance |  | floor | 0.62 / 0.57 | 0.000 / 0.000 / 2.45 | 0.000 / 0.000 |
 | `stance.self_mention_per1k` | stance |  | floor | 0.42 / 0.38 | 0.000 / 3.58 / 24.2 | 0.000 / 0.000 |
 | `stance.stance_per1k` | stance |  | floor, classic | 0.52 / 0.53 | 2.71 / 13.6 / 38.1 | 13.1 / 15.6 |
@@ -280,17 +329,28 @@ length.
 | `punctuation.punct_entropy_nodash` | punctuation | AI lower | floor | 0.09 / 0.29 | 0.402 / 0.515 / 0.675 | 0.359 / 0.442 |
 | `punctuation.per1k.parenthesis` | punctuation | AI lower | floor | 0.10 / 0.33 | 0.000 / 6.68 / 17.9 | 0.000 / 2.20 |
 | `punctuation.nonbasic_share_nodash` | punctuation | AI lower | floor, classic | 0.16 / 0.25 | 0.056 / 0.150 / 0.305 | 0.045 / 0.065 |
+| `texture.demonstrative_opener_share` | rhetorical formulas | AI higher | ceiling | 0.85 / 0.77 | 0.000 / 0.056 / 0.182 | 0.250 / 0.143 |
 | `rhythm.sent_len_cv` | rhythm | AI lower | floor, classic | 0.15 / 0.16 | 0.328 / 0.454 / 0.622 | 0.329 / 0.332 |
 | `rhythm.masd_norm` | rhythm | AI lower | floor | 0.26 / 0.20 | 0.375 / 0.513 / 0.724 | 0.382 / 0.365 |
 | `rhythm.long_share` | sentence length | both sides |  | 0.93 / 0.16 | 0.136 / 0.333 / 0.727 | 0.800 / 0.107 |
 | `rhythm.sent_len_mean` | sentence length | both sides |  | 0.93 / 0.20 | 20.0 / 26.6 / 39.0 | 42.5 / 20.6 |
 | `punctuation.comma_per_sentence` | sentence length | both sides |  | 0.90 / 0.31 | 0.690 / 1.59 / 2.91 | 3.00 / 1.10 |
+| `texture.very_long_share` | sentence length | both sides |  | 0.90 / 0.18 | 0.000 / 0.111 / 0.352 | 0.400 / 0.000 |
 | `rhythm.short_share` | sentence length | AI lower |  | 0.26 / 0.44 | 0.000 / 0.056 / 0.222 | 0.000 / 0.045 |
 | `pos.specificity_pct` | specificity | AI lower | floor | 0.13 / 0.17 | 1.73 / 5.26 / 11.8 | 1.55 / 1.48 |
+| `texture.specific_sentence_share` | specificity | AI lower | floor | 0.33 / 0.16 | 0.227 / 0.583 / 0.889 | 0.444 / 0.186 |
 | `pos.num_pct` | specificity | AI lower | floor | 0.20 / 0.20 | 0.320 / 1.71 / 4.65 | 0.610 / 0.420 |
 | `pos.propn_pct` | specificity | AI lower | floor | 0.21 / 0.25 | 0.210 / 2.25 / 7.54 | 0.420 / 0.525 |
 | `stance.self_mention_per1k` | stance | AI lower | floor | 0.42 / 0.20 | 0.000 / 2.82 / 15.8 | 0.000 / 0.000 |
 | `stock.stock_per1k` | stock phrasing | AI higher | ceiling, classic | 0.56 / 0.66 | 0.000 / 0.000 / 2.62 | 0.000 / 2.20 |
+| `texture.density_sd` | texture | both sides |  | 0.16 / 0.52 | 0.042 / 0.065 / 0.096 | 0.043 / 0.070 |
+| `texture.word_len_sd` | texture | both sides |  | 0.19 / 0.69 | 0.384 / 0.575 / 0.839 | 0.421 / 0.712 |
+| `texture.noun_link_share` | texture | AI lower | floor | 0.65 / 0.30 | 0.235 / 0.500 / 0.829 | 0.667 / 0.343 |
+| `texture.noun_repeat_share` | texture | both sides |  | 0.36 / 0.42 | 0.141 / 0.278 / 0.438 | 0.215 / 0.293 |
+| `texture.punch_share` | texture | AI higher | ceiling | 0.39 / 0.43 | 0.000 / 0.000 / 0.067 | 0.000 / 0.000 |
+| `texture.very_short_share` | texture | AI higher | ceiling | 0.39 / 0.47 | 0.000 / 0.000 / 0.071 | 0.000 / 0.000 |
+| `texture.colon_clause_per1k` | texture | AI higher | ceiling | 0.56 / 0.50 | 0.000 / 2.23 / 8.77 | 2.23 / 2.24 |
+| `texture.para_first_short_share` | texture | AI higher | ceiling | 0.52 / 0.49 | 0.000 / 0.000 / 0.500 | 0.000 / 0.155 |
 | `pos.verb_pct` | verb style | AI higher |  | 0.77 / 0.72 | 6.40 / 8.35 / 11.0 | 9.84 / 9.54 |
 | `structure.passive_sentence_share` | verb style | AI lower |  | 0.41 / 0.27 | 0.057 / 0.214 / 0.429 | 0.182 / 0.098 |
 | `lexical.word_len_mean` | word length | AI higher |  | 0.88 / 0.97 | 4.95 / 5.40 / 5.80 | 5.93 / 6.24 |
@@ -315,11 +375,17 @@ length.
 | `padding.double_hedge_per1k` | padding |  | ceiling, classic | 0.50 / 0.51 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `lexical.repeated_3gram_per1k` | repetition |  | ceiling; contradicted | 0.34 / 0.30 | 6.74 / 24.2 / 58.9 | 13.8 / 14.6 |
 | `lexical.repeated_frame_share` | repetition |  | ceiling, classic | 0.41 / 0.46 | 0.000 / 0.000 / 0.211 | 0.000 / 0.000 |
+| `texture.animate_verb_per1k` | rhetorical formulas |  | ceiling | 0.59 / 0.54 | 0.000 / 0.000 / 2.24 | 0.000 / 0.000 |
+| `texture.comment_relative_per1k` | rhetorical formulas |  | ceiling | 0.59 / 0.44 | 0.000 / 0.000 / 2.25 | 0.000 / 0.000 |
+| `texture.contrast_negation_per1k` | rhetorical formulas |  | ceiling | 0.56 / 0.57 | 0.000 / 0.000 / 2.27 | 0.000 / 0.000 |
+| `texture.generic_close_share` | rhetorical formulas |  | ceiling | 0.44 / 0.47 | 0.000 / 0.333 / 0.750 | 0.333 / 0.333 |
+| `texture.corrective_framing_per1k` | rhetorical formulas |  | ceiling | 0.51 / 0.53 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
+| `texture.enumeration_per1k` | rhetorical formulas |  | ceiling | 0.49 / 0.48 | 0.000 / 0.000 / 2.21 | 0.000 / 0.000 |
 | `rhythm.uniform_run_max` | rhythm |  | ceiling, classic | 0.41 / 0.61 | 2.00 / 3.00 / 4.00 | 3.00 / 3.00 |
+| `stance.stance_per1k` | stance |  | floor, classic | 0.42 / 0.35 | 2.67 / 11.4 / 27.6 | 9.17 / 7.77 |
 | `stance.attitude_per1k` | stance |  | floor | 0.55 / 0.63 | 0.000 / 0.000 / 2.17 | 0.000 / 0.000 |
-| `stance.stance_per1k` | stance |  | floor, classic | 0.42 / 0.38 | 2.21 / 8.99 / 22.7 | 6.85 / 6.62 |
 | `pos.comparative_per1k` | stance |  |  | 0.58 / 0.43 | 0.000 / 6.06 / 15.6 | 6.85 / 4.39 |
-| `stance.hedges_per1k` | stance |  |  | 0.43 / 0.58 | 0.000 / 2.27 / 6.83 | 2.17 / 2.25 |
+| `stance.hedges_per1k` | stance |  |  | 0.46 / 0.55 | 0.000 / 3.39 / 8.92 | 2.29 / 4.40 |
 | `stock.significance_echo_per1k` | stock phrasing |  | ceiling, classic | 0.53 / 0.58 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `document.paragraph_wrapup_share` | stock phrasing |  | ceiling, classic | 0.54 / 0.52 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `stock.extraposition_per1k` | stock phrasing |  | ceiling, classic | 0.46 / 0.49 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
@@ -353,17 +419,27 @@ length.
 | `punctuation.punct_entropy_nodash` | punctuation | AI lower | floor | 0.13 / 0.32 | 0.320 / 0.481 / 0.634 | 0.318 / 0.409 |
 | `punctuation.per1k.parenthesis` | punctuation | AI lower | floor | 0.16 / 0.37 | 0.000 / 6.60 / 24.7 | 0.000 / 0.000 |
 | `punctuation.nonbasic_share_nodash` | punctuation | AI lower | floor, classic | 0.17 / 0.32 | 0.000 / 0.140 / 0.316 | 0.000 / 0.054 |
+| `texture.demonstrative_opener_share` | rhetorical formulas | AI higher | ceiling | 0.90 / 0.82 | 0.000 / 0.111 / 0.250 | 0.225 / 0.222 |
 | `rhythm.sent_len_cv` | rhythm | AI lower | floor, classic | 0.12 / 0.14 | 0.222 / 0.360 / 0.561 | 0.203 / 0.209 |
 | `rhythm.masd_norm` | rhythm | AI lower | floor | 0.23 / 0.19 | 0.270 / 0.436 / 0.759 | 0.329 / 0.261 |
 | `rhythm.uniform_run_max` | rhythm | AI higher | ceiling, classic | 0.58 / 0.79 | 1.00 / 2.00 / 4.00 | 3.00 / 3.50 |
 | `rhythm.long_share` | sentence length | both sides |  | 0.92 / 0.14 | 0.111 / 0.375 / 0.750 | 1.00 / 0.111 |
 | `rhythm.sent_len_mean` | sentence length | both sides |  | 0.87 / 0.20 | 20.5 / 27.7 / 41.2 | 41.4 / 22.9 |
 | `punctuation.comma_per_sentence` | sentence length | AI higher |  | 0.84 / 0.36 | 0.500 / 1.20 / 2.31 | 2.40 / 1.05 |
+| `texture.very_long_share` | sentence length | both sides |  | 0.78 / 0.24 | 0.000 / 0.125 / 0.400 | 0.325 / 0.000 |
 | `pos.specificity_pct` | specificity | AI lower | floor | 0.17 / 0.23 | 0.480 / 3.69 / 12.5 | 0.940 / 1.23 |
 | `pos.num_pct` | specificity | AI lower | floor | 0.20 / 0.21 | 0.000 / 1.04 / 3.76 | 0.000 / 0.000 |
+| `texture.specific_sentence_share` | specificity | AI lower | floor | 0.28 / 0.20 | 0.143 / 0.500 / 1.00 | 0.225 / 0.118 |
 | `pos.propn_pct` | specificity | AI lower | floor | 0.28 / 0.31 | 0.000 / 1.46 / 6.50 | 0.235 / 0.000 |
 | `stance.self_mention_per1k` | stance | AI lower | floor | 0.28 / 0.26 | 0.000 / 5.05 / 26.2 | 0.000 / 0.000 |
-| `stance.stance_per1k` | stance | AI lower | floor, classic | 0.33 / 0.34 | 0.000 / 9.57 / 28.4 | 4.88 / 4.90 |
+| `stance.stance_per1k` | stance | AI lower | floor, classic | 0.37 / 0.28 | 0.000 / 13.9 / 34.7 | 9.20 / 5.15 |
+| `texture.noun_link_share` | texture | AI lower | floor; contradicted | 0.77 / 0.48 | 0.333 / 0.667 / 1.00 | 1.00 / 0.625 |
+| `texture.density_sd` | texture | both sides |  | 0.24 / 0.58 | 0.028 / 0.051 / 0.079 | 0.039 / 0.057 |
+| `texture.word_len_sd` | texture | both sides |  | 0.32 / 0.62 | 0.278 / 0.503 / 0.759 | 0.425 / 0.575 |
+| `texture.noun_repeat_share` | texture | both sides |  | 0.41 / 0.54 | 0.067 / 0.218 / 0.375 | 0.195 / 0.286 |
+| `texture.colon_clause_per1k` | texture | AI higher | ceiling | 0.53 / 0.55 | 0.000 / 0.000 / 6.75 | 0.000 / 0.000 |
+| `texture.punch_share` | texture | AI higher | ceiling | 0.47 / 0.47 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
+| `texture.very_short_share` | texture | AI higher | ceiling | 0.48 / 0.48 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `structure.passive_sentence_share` | verb style | AI lower |  | 0.41 / 0.12 | 0.000 / 0.250 / 0.567 | 0.200 / 0.000 |
 | `lexical.word_len_mean` | word length | AI higher |  | 0.82 / 0.97 | 5.23 / 5.64 / 6.06 | 5.96 / 6.58 |
 | `lexical.long_word_pct` | word length | AI higher |  | 0.78 / 0.96 | 18.3 / 23.3 / 28.2 | 26.9 / 34.6 |
@@ -388,10 +464,15 @@ length.
 | `padding.double_hedge_per1k` | padding |  | ceiling, classic | 0.50 / 0.51 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `lexical.repeated_3gram_per1k` | repetition |  | ceiling | 0.38 / 0.46 | 0.000 / 20.6 / 61.4 | 14.5 / 17.8 |
 | `lexical.repeated_frame_share` | repetition |  | ceiling, classic | 0.50 / 0.57 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
+| `texture.animate_verb_per1k` | rhetorical formulas |  | ceiling | 0.47 / 0.60 | 0.000 / 0.000 / 4.85 | 0.000 / 0.000 |
+| `texture.enumeration_per1k` | rhetorical formulas |  | ceiling | 0.42 / 0.42 | 0.000 / 0.000 / 5.18 | 0.000 / 0.000 |
+| `texture.contrast_negation_per1k` | rhetorical formulas |  | ceiling | 0.56 / 0.47 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
+| `texture.comment_relative_per1k` | rhetorical formulas |  | ceiling | 0.51 / 0.48 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
+| `texture.corrective_framing_per1k` | rhetorical formulas |  | ceiling | 0.49 / 0.49 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `rhythm.short_share` | sentence length |  |  | 0.38 / 0.44 | 0.000 / 0.000 / 0.143 | 0.000 / 0.000 |
 | `pos.comparative_per1k` | stance |  |  | 0.59 / 0.41 | 0.000 / 4.63 / 12.6 | 5.01 / 0.000 |
-| `stance.hedges_per1k` | stance |  |  | 0.45 / 0.56 | 0.000 / 0.000 / 6.79 | 0.000 / 0.000 |
 | `stance.attitude_per1k` | stance |  | floor | 0.53 / 0.54 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
+| `stance.hedges_per1k` | stance |  |  | 0.49 / 0.52 | 0.000 / 0.000 / 10.4 | 0.000 / 0.000 |
 | `stock.stock_per1k` | stock phrasing |  | ceiling, classic | 0.50 / 0.56 | 0.000 / 0.000 / 5.07 | 0.000 / 0.000 |
 | `stock.significance_echo_per1k` | stock phrasing |  | ceiling, classic | 0.54 / 0.50 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `stock.extraposition_per1k` | stock phrasing |  | ceiling, classic | 0.47 / 0.47 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
@@ -432,16 +513,27 @@ length.
 | `punctuation.punct_entropy_nodash` | punctuation | AI lower | floor | 0.09 / 0.47 | 0.396 / 0.526 / 0.657 | 0.379 / 0.538 |
 | `punctuation.per1k.parenthesis` | punctuation | AI lower | floor | 0.13 / 0.21 | 0.000 / 4.48 / 13.9 | 0.000 / 0.000 |
 | `punctuation.nonbasic_share_nodash` | punctuation | AI lower | floor, classic | 0.16 / 0.44 | 0.048 / 0.146 / 0.272 | 0.059 / 0.148 |
+| `texture.demonstrative_opener_share` | rhetorical formulas | AI higher | ceiling | 0.82 / 0.59 | 0.000 / 0.045 / 0.131 | 0.191 / 0.066 |
 | `rhythm.sent_len_cv` | rhythm | AI lower | floor, classic | 0.31 / 0.53 | 0.346 / 0.455 / 0.612 | 0.377 / 0.459 |
 | `rhythm.sent_len_mean` | sentence length | both sides |  | 0.93 / 0.03 | 19.5 / 25.3 / 32.9 | 40.6 / 15.1 |
 | `rhythm.long_share` | sentence length | both sides |  | 0.93 / 0.04 | 0.130 / 0.294 / 0.537 | 0.750 / 0.035 |
 | `rhythm.short_share` | sentence length | both sides |  | 0.29 / 0.92 | 0.000 / 0.071 / 0.217 | 0.000 / 0.323 |
+| `texture.very_long_share` | sentence length | both sides |  | 0.90 / 0.17 | 0.000 / 0.062 / 0.229 | 0.459 / 0.000 |
 | `punctuation.comma_per_sentence` | sentence length | both sides |  | 0.87 / 0.22 | 0.890 / 1.53 / 2.44 | 2.86 / 1.07 |
 | `pos.specificity_pct` | specificity | AI lower | floor | 0.16 / 0.29 | 2.22 / 7.39 / 15.8 | 1.79 / 4.83 |
 | `pos.propn_pct` | specificity | AI lower | floor | 0.21 / 0.33 | 0.852 / 4.62 / 11.4 | 0.840 / 3.04 |
+| `texture.specific_sentence_share` | specificity | AI lower | floor | 0.36 / 0.22 | 0.274 / 0.632 / 0.943 | 0.407 / 0.381 |
 | `pos.num_pct` | specificity | AI lower | floor | 0.23 / 0.35 | 0.410 / 1.67 / 4.86 | 0.505 / 1.45 |
 | `pos.comparative_per1k` | stance | AI higher |  | 0.68 / 0.49 | 0.000 / 6.45 / 15.2 | 10.7 / 5.54 |
 | `stance.self_mention_per1k` | stance | AI lower | floor | 0.35 / 0.49 | 0.000 / 0.000 / 13.1 | 0.000 / 1.08 |
+| `texture.word_len_sd` | texture | both sides |  | 0.35 / 0.87 | 0.394 / 0.555 / 0.756 | 0.524 / 0.789 |
+| `texture.density_sd` | texture | both sides |  | 0.14 / 0.70 | 0.049 / 0.068 / 0.093 | 0.044 / 0.080 |
+| `texture.noun_link_share` | texture | AI lower | floor; contradicted | 0.67 / 0.16 | 0.200 / 0.429 / 0.750 | 0.618 / 0.145 |
+| `texture.para_first_short_share` | texture | AI higher | ceiling | 0.80 / 0.71 | 0.000 / 0.000 / 0.500 | 0.500 / 0.354 |
+| `texture.very_short_share` | texture | AI higher | ceiling; contradicted | 0.35 / 0.77 | 0.000 / 0.000 / 0.080 | 0.000 / 0.079 |
+| `texture.colon_clause_per1k` | texture | AI higher | ceiling | 0.55 / 0.77 | 0.000 / 2.25 / 8.59 | 2.77 / 7.79 |
+| `texture.noun_repeat_share` | texture | both sides |  | 0.33 / 0.39 | 0.138 / 0.246 / 0.393 | 0.177 / 0.237 |
+| `texture.punch_share` | texture | AI higher | ceiling | 0.40 / 0.54 | 0.000 / 0.000 / 0.071 | 0.000 / 0.000 |
 | `pos.verb_pct` | verb style | AI higher |  | 0.57 / 0.74 | 6.05 / 9.28 / 11.8 | 9.31 / 11.1 |
 | `structure.passive_sentence_share` | verb style | AI lower |  | 0.36 / 0.27 | 0.000 / 0.143 / 0.347 | 0.111 / 0.044 |
 | `lexical.word_len_mean` | word length | AI higher |  | 0.90 / 0.95 | 4.82 / 5.14 / 5.51 | 5.73 / 5.76 |
@@ -467,11 +559,17 @@ length.
 | `padding.double_hedge_per1k` | padding |  | ceiling, classic | 0.50 / 0.50 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `lexical.repeated_3gram_per1k` | repetition |  | ceiling; contradicted | 0.41 / 0.26 | 4.46 / 15.5 / 42.9 | 8.08 / 5.57 |
 | `lexical.repeated_frame_share` | repetition |  | ceiling, classic | 0.49 / 0.65 | 0.000 / 0.000 / 0.176 | 0.000 / 0.089 |
+| `texture.contrast_negation_per1k` | rhetorical formulas |  | ceiling | 0.64 / 0.63 | 0.000 / 0.000 / 2.31 | 2.15 / 0.000 |
+| `texture.animate_verb_per1k` | rhetorical formulas |  | ceiling | 0.56 / 0.63 | 0.000 / 0.000 / 2.31 | 0.000 / 1.08 |
+| `texture.generic_close_share` | rhetorical formulas |  | ceiling | 0.59 / 0.62 | 0.000 / 0.250 / 0.667 | 0.333 / 0.317 |
+| `texture.comment_relative_per1k` | rhetorical formulas |  | ceiling | 0.51 / 0.46 | 0.000 / 0.000 / 2.19 | 0.000 / 0.000 |
+| `texture.enumeration_per1k` | rhetorical formulas |  | ceiling | 0.51 / 0.54 | 0.000 / 0.000 / 2.23 | 0.000 / 0.000 |
+| `texture.corrective_framing_per1k` | rhetorical formulas |  | ceiling | 0.49 / 0.53 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `rhythm.uniform_run_max` | rhythm |  | ceiling, classic; contradicted | 0.32 / 0.61 | 2.00 / 3.00 / 4.00 | 2.00 / 3.00 |
 | `rhythm.masd_norm` | rhythm |  | floor | 0.49 / 0.54 | 0.373 / 0.514 / 0.696 | 0.518 / 0.520 |
-| `stance.hedges_per1k` | stance |  |  | 0.54 / 0.58 | 0.000 / 2.19 / 6.69 | 2.25 / 2.22 |
 | `stance.attitude_per1k` | stance |  | floor | 0.55 / 0.58 | 0.000 / 0.000 / 2.20 | 0.000 / 0.000 |
-| `stance.stance_per1k` | stance |  | floor, classic | 0.48 / 0.55 | 0.000 / 5.30 / 18.5 | 5.58 / 7.77 |
+| `stance.stance_per1k` | stance |  | floor, classic | 0.48 / 0.56 | 0.000 / 6.93 / 22.3 | 8.03 / 8.91 |
+| `stance.hedges_per1k` | stance |  |  | 0.53 / 0.55 | 0.000 / 2.26 / 8.80 | 3.56 / 3.30 |
 | `stock.stock_per1k` | stock phrasing |  | ceiling, classic | 0.57 / 0.58 | 0.000 / 0.000 / 2.29 | 0.000 / 0.000 |
 | `stock.extraposition_per1k` | stock phrasing |  | ceiling, classic | 0.47 / 0.49 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |
 | `document.paragraph_wrapup_share` | stock phrasing |  | ceiling, classic | 0.51 / 0.49 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 |

@@ -1,7 +1,16 @@
 # Worked examples: the loop on real drafts
 
-Six runs made with the shipped scripts and calibration. Every number and report line below is
-copied from those runs. Read the case closest to your task; case A is the full walk-through.
+Seven runs. Every number and report line below is copied from those runs. Read the case
+closest to your task; case A is the full walk-through of the measuring loop, case G of the
+plan, the sentences to justify and the blind read.
+
+**Cases A to F were run with version 2.0** of the scripts and the calibration, and their
+report lines and composites are those of that version. They still show how the loop goes
+round: over-correction, padding, derived numbers, a THIN verdict. Under the present gate the
+composites differ by a few hundredths, and the final texts of B, C, E and F fail the texture
+limit that version 3.0 added (section H). They are kept as they were for that reason too:
+they are what a text looks like when every rate is in range and the cut of the sentences
+is not.
 
 ## Contents
 - A. Rewriting an AI-drafted Introduction (English): the full loop, including an over-correction
@@ -10,8 +19,9 @@ copied from those runs. Read the case closest to your task; case A is the full w
 - D. Rewriting an AI-drafted Introduction (French)
 - E. A French tribune that failed by overshooting
 - F. An English column: reporting a THIN verdict
-- G. All runs at a glance
-- H. What independent runs got wrong, and what changed
+- G. Writing a Discussion from notes, with the blind read (English, version 3.0)
+- H. All runs at a glance
+- I. What independent runs got wrong, and what changed
 
 ---
 
@@ -387,7 +397,117 @@ open until midnight." No facts supplied.
 
 ---
 
-## G. All runs at a glance
+## G. Writing a Discussion from notes, with the blind read (English, version 3.0)
+
+One of the runs of the blind benchmark (`calibration.md` §10), files in
+`examples/G-write-discussion-blind-read-en/`. The notes were made from the Discussion of a
+published article (Bradford et al. 2017, see `NOTICE.md`), so that the result could be judged
+against a human original.
+
+### Scope and plan
+- Request: "I'm writing a research paper. The file notes.md holds my working notes for the
+  first part of the Discussion section. Please write that part, about 480 words. Plain
+  paragraphs: no headings, no bullet lists, and no reference citations (I add them later). I
+  have nothing beyond these notes."
+- Mode WRITE, register `scientific`. The notes hold 339 words.
+- `plan.md`, written before any sentence:
+
+```
+Reader: dryland/agroclimate researchers. Argument: besides soil moisture, extreme heat days
+set a geographic limit on rainfed agriculture in temperate drylands; first to show it.
+Paras: (1) wet degree days top-ranked, consistent with earlier work, beats GDD/precip;
+(2) heat interacts with soil moisture; mean/monthly data miss it; first claim; cool temperate;
+(3) 34C metric, 40C check, yield caveat/technology masking; (4) climate change.
+Out: importance, roadmap, outlook beyond notes.
+```
+
+### The draft that passed the gate
+Four drafts later, `draft_blind1.md` (432 words) passed: composite 0.504 against
+0.647, texture 0.45 against a limit of 0.787, no classic violation, ledger OK, nothing
+unanchored. By every count the loop of version 2.0 would have stopped here.
+
+### Phase 6: the blind read
+The draft was cut into two excerpts, mixed with five human passages of the register, and
+scored by a fresh reader:
+
+```
+Blind read: draft 82 (part 2 85, part 1 80); human excerpts 8-18, mean 13  ->  PICKED OUT
+  part 2: "One caveat follows: the crop improvements that recently raised rainfed yields may come with greater vulnerability to drought."  <- Tidy signposted caveat, polished synthesis
+  part 2: "These findings matter most under climate change."  <- Generic framing sentence typical of model prose
+  part 2: "so production records alone may understate the constraint"  <- Smooth explanatory hedge added
+  part 1: "Our findings point to two environmental influences, and the second was climate variability"  <- Awkward restructuring that mentions only the second item, as if rewritten
+  part 1: "so that any combination of dry conditions and extreme heat limits rainfed agriculture"  <- Neat summarizing closure
+  part 1: "this limit could easily go unseen in them"  <- Polished explanatory flourish
+read as human (keep): "(results not shown)"
+```
+
+Every quoted passage is a sentence that frames or glosses, and two of them had no note
+behind them. The gate had seen none of this.
+
+(One of the five human passages in that batch came from another part of the same article's
+Discussion, a coincidence of the benchmark. It makes the comparison stricter and changes
+nothing in what the reader quoted.)
+
+### Phases 5 and 7: each sentence answered for
+From `checks.md`, one line per sentence on the report's "Sentences to justify" list and per
+passage the reader quoted:
+
+```
+- s12 "One caveat follows: the crop improvements ..." Carries note "caveat: crop improvements
+  that raised rainfed yields recently may go with greater drought vulnerability". Fact in a
+  framing form (colon, announcement): rewritten as "The crop improvements ... may, however,
+  come with greater vulnerability to drought."
+- s13 "These findings matter most under climate change." Carries note "matters esp. under
+  climate change", but as a stand-alone framing sentence that the blind reader quoted. Merged
+  into the next sentence, which gives the reasons.
+- s7 tail "this limit could easily go unseen in them": no note says it; deleted.
+- s11 tail "so production records alone may understate the constraint": own gloss, no note;
+  deleted.
+- s5 "the second was climate variability": notes make heat days influence (1), so "second"
+  was also wrong; rewritten.
+- s14 "among the most robust": note says "most robust"; restored.
+```
+
+Eight of the fifteen sentences were changed or deleted. Two of the changes corrected the
+meaning: an order the notes do not give, and a claim weakened without reason.
+
+### Result
+`final.md`, 435 words: composite 0.43 against 0.647, texture 0.137 against 0.787, PASS;
+ledger OK. The verification block says what was not done: "No second blind read [...] so the
+revised text has not been read blind and the PICKED OUT verdict of round 1 is not cleared."
+(The benchmark allowed one read. In normal use the skill allows a second.)
+
+Two judges that had no part in the loop scored the text before and after, each time among
+human originals of other passages:
+
+| | Stricter judge | Second judge |
+|---|---|---|
+| Draft that passed the gate | 62 | 17 |
+| Final text | 55 | 22 |
+| The human original of this passage | 5 | 12 |
+
+So the revision removed what the reader had quoted, and the stricter judge was hardly less
+sure. On the final text it quoted the sentence that had been rewritten to stop announcing
+("Of the two environmental influences in our findings, one is ...": "announces two influences
+but the second is never clearly named") and the opening of the last paragraph ("Both
+influences matter especially under climate change": "tidy summarising closing paragraph").
+The first is a sentence a writer would not have produced: it keeps the notes' "two influences"
+and has nowhere to put the second. The second is the source's own point. Over the whole
+benchmark the full loop lowered the stricter judge's score by 6 points for this writer model
+and by 11 to 16 for the smaller one; this case is on the low side of that.
+
+What to take from it:
+- A draft can pass all four conditions of the gate and be picked out at 82. Run Phase 6.
+- The reader's quotations are places to look, and each one is answered from the notes: a fact
+  in a framing form is rewritten, a gloss with no note behind it is deleted.
+- A rewritten sentence can become a new cue. Read each one again as a sentence, and if it has
+  turned stilted, go back to the plainest statement of the note.
+- Notes made by someone else leave little of an author's voice to keep. The lowest scores in
+  the benchmark went to texts whose notes were dense with names and figures.
+
+---
+
+## H. All runs at a glance
 
 | Run | Mode | Words | Unedited AI text, same request | Final composite | Threshold | Over-correction (limit) | Drafts | Ledger |
 |---|---|---|---|---|---|---|---|---|
@@ -398,10 +518,27 @@ open until midnight." No facts supplied.
 | D. Introduction, FR | rewrite | 698 → 687 | 1.13 | 0.27 | 0.65 | 0.48 (1.49) | 3 | OK |
 | E. Tribune, FR | write, 600 | 569 | 0.84 / 0.98 | 0.37 | 0.68 | 1.06 (1.37) | 2 | OK |
 | F. Column, EN | write, 600 | 601 | 1.11 / 1.57 | 0.37 | 0.68 | 0.94 (1.37) | 3 | OK |
+| G. Discussion, EN (version 3.0) | write, 480 | 435 | | 0.43 | 0.65 | 0.62 (1.98) | 6 and one blind read | OK |
 
 "Unedited AI text" gives the composites of the two calibrated tiers' own answers to the same
 request (one value where only one draft existed). The source and the final text of each case are
 in the repository under `examples/`.
+
+Rows A to F give the figures of version 2.0. The same final texts under the present gate:
+
+| Run | Composite (threshold) | Texture (limit) | Verdict |
+|---|---|---|---|
+| A | 0.54 (0.66) | 0.50 (0.78) | PASS |
+| B | 0.29 (0.65) | 0.87 (0.81) | FAIL on texture |
+| C | 0.43 (0.67) | 0.91 (0.80) | FAIL on texture |
+| D | 0.28 (0.65) | 0.65 (1.00) | PASS |
+| E | 0.44 (0.65) | 1.13 (0.90) | FAIL on texture |
+| F | 0.43 (0.68) | 1.30 (1.10) | FAIL on texture |
+| G | 0.43 (0.65) | 0.14 (0.79) | PASS |
+
+Four of the six texts that version 2.0 delivered are of the kind the texture limit was built
+for: short sentences that set a point apart, colons before the point, sentences that share no
+noun with the one before.
 
 What the runs have in common:
 - The first draft of a rewrite tends to overshoot toward plain prose. The over-correction line
@@ -414,7 +551,7 @@ What the runs have in common:
 
 ---
 
-## H. What independent runs got wrong, and what changed
+## I. What independent runs got wrong, and what changed
 
 The runs above were made by a larger model, in a session that already knew why each rule
 exists. To test the instructions on a reader that knew nothing else, a smaller model (the Haiku tier) was given only the skill folder

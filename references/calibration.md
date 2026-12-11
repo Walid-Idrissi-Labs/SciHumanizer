@@ -16,8 +16,9 @@ The table of every metric in every register is in `calibration-tables.md`.
 7. Growth bands (for the length rule)
 8. How long the baselines ran
 9. Continuation probe
-10. Rebuilding
-11. Caveats
+10. Blind benchmark
+11. Rebuilding
+12. Caveats
 
 ---
 
@@ -73,16 +74,20 @@ calibration cannot diverge. The steps:
 4. **Dimensions.** Metrics are grouped into dimensions (sentence length, rhythm, paragraphs,
    word variety, content-word variety, grammatical glue, word length, marker words,
    specificity, punctuation, modifiers, verb style, nominal style, padding, stock phrasing,
-   stance, evaluation, openers, function words, repetition), so that four correlated variety
-   measures count once.
+   rhetorical formulas, stance, evaluation, openers, function words, repetition, texture), so
+   that four correlated variety measures count once. The eight texture metrics (`metrics.md`
+   §16) are an exception to step 3: they are scored whatever their separation on the unedited
+   AI sets, with directions fixed by hand, because the text they are meant for is not in those
+   sets (§10).
 5. **Profiles.** For each tier, weights over the dimensions: how far the tier sits above human
    text on the dimension score, divided by the score's variance, normalised. The composite of a
    text is the largest of its per-profile weighted means.
 6. **Thresholds, out of fold.** Documents are split into 5 folds, twice. Metric selection,
    directions, bands and weights are rebuilt without each fold and applied to it. The composite
    threshold at each length is the 90th percentile of these out-of-fold human composites; the
-   dimension bands (p75, p90) and the over-correction limit (p99 of the far-side score, never
-   below the 97.5th percentile of an extra human corpus) come from the same scores.
+   dimension bands (p75, p90), the texture limit (p90 of the texture dimension's score) and
+   the over-correction limit (p99 of the far-side score, never below the 97.5th percentile of
+   an extra human corpus) come from the same scores.
 7. **Classic guards.** Research-documented tells are checked against the human 97.5th (or 2.5th)
    percentile with a minimum rate, whether or not current models show them. One violation is
    allowed.
@@ -97,45 +102,59 @@ Share of texts passing the whole gate, by length. "Human" is the out-of-fold pas
 
 | Register | | 150 | 200 | 300 | 450 | 600 | 750 | 900 |
 |---|---|---|---|---|---|---|---|---|
-| en.scientific | human | 86% | 87% | 86% | 86% | 84% | 84% | 85% |
-| | Sonnet tier / Haiku tier | 1 / 3% | 2 / 1% | 0 / 0% | 0 / 0% | 0 / 0% | 0 / 0% | 0 / 0% |
-| en.abstract | human | 86% | 86% | 85% | | | | |
+| en.scientific | human | 79% | 79% | 79% | 78% | 76% | 76% | 78% |
+| | Sonnet tier / Haiku tier | 1 / 2% | 2 / 0% | 0 / 0% | 0 / 0% | 0 / 0% | 0 / 0% | 0 / 0% |
+| en.abstract | human | 78% | 77% | 78% | | | | |
 | | Sonnet tier / Haiku tier | 0 / 0% | 0 / 0% | 0 / 0% | | | | |
-| en.general | human | 87% | 87% | 87% | 87% | 88% | 88% | 87% |
-| | Sonnet tier / Haiku tier | 19 / 5% | 17 / 2% | 14 / 2% | 15 / 0% | 9 / 0% | 6 / 0% | 6 / 0% |
-| fr.scientific | human | 86% | 84% | 85% | 86% | 86% | 85% | 86% |
-| | Sonnet tier / Haiku tier | 7 / 3% | 3 / 0% | 3 / 0% | 0 / 0% | 0 / 0% | 0 / 0% | 0 / 0% |
-| fr.abstract | human | 87% | 86% | 85% | | | | |
-| | Sonnet tier / Haiku tier | 8 / 0% | 5 / 0% | 0 / 0% | | | | |
-| fr.general | human | 87% | 87% | 87% | 86% | 88% | 86% | 85% |
-| | Sonnet tier / Haiku tier | 21 / 23% | 12 / 17% | 8 / 8% | 5 / 5% | 5 / 0% | 5 / 0% | 0 / 0% |
+| en.general | human | 79% | 79% | 79% | 79% | 80% | 79% | 79% |
+| | Sonnet tier / Haiku tier | 16 / 5% | 11 / 2% | 9 / 2% | 10 / 0% | 3 / 0% | 3 / 0% | 3 / 0% |
+| fr.scientific | human | 77% | 76% | 77% | 77% | 78% | 76% | 78% |
+| | Sonnet tier / Haiku tier | 5 / 3% | 1 / 0% | 1 / 0% | 0 / 0% | 0 / 0% | 0 / 0% | 0 / 0% |
+| fr.abstract | human | 76% | 78% | 75% | | | | |
+| | Sonnet tier / Haiku tier | 5 / 0% | 2 / 0% | 0 / 0% | | | | |
+| fr.general | human | 79% | 79% | 80% | 77% | 79% | 78% | 78% |
+| | Sonnet tier / Haiku tier | 22 / 18% | 16 / 14% | 8 / 10% | 5 / 5% | 5 / 0% | 5 / 0% | 0 / 0% |
 
-Composite thresholds lie between 0.62 and 0.69 (0.69 to 0.78 for English abstracts); the median
-human composite is 0.38 to 0.47, and the lowest tenth of AI composites starts at 0.55 to 1.25
-depending on register and length.
+Composite thresholds lie between 0.60 and 0.68 (0.65 to 0.76 for English abstracts); the median
+human composite is 0.39 to 0.47, and the lowest tenth of AI composites starts at 0.53 to 1.24
+depending on register and length. The texture limit lies between 0.73 and 0.85 for English
+scientific text and abstracts and between 0.80 and 1.10 elsewhere.
+
+The human rates are lower than in version 2.0 (84 to 88%) because the gate has a fourth
+condition. The composite alone still passes about 87% of human texts; the texture limit, at the
+human 90th percentile, fails some of those that the composite passes. On the unedited AI sets
+the texture limit changes little, as intended: those texts already failed the composite.
 
 Further checks:
 
 | Check | Result |
 |---|---|
-| Gate rebuilt without the Sonnet tier, applied to it (share passing) | en.scientific 2%, en.abstract 9%, en.general 20%, fr.scientific 4%, fr.abstract 13%, fr.general 22% |
-| Gate rebuilt without the Haiku tier, applied to it | en.scientific 2%, en.abstract 2%, en.general 2%, fr.scientific 1%, fr.abstract 0%, fr.general 32% |
-| Another human corpus: Brown "learned" (1961), en.scientific gate | 91% pass |
-| Long human documents, scored in windows | en.scientific 86% (n = 37), en.general 88% (67), fr.scientific 91% (150), fr.general 90% (100) |
+| Gate rebuilt without the Sonnet tier, applied to it (share passing) | en.scientific 2%, en.abstract 9%, en.general 12%, fr.scientific 3%, fr.abstract 10%, fr.general 22% |
+| Gate rebuilt without the Haiku tier, applied to it | en.scientific 1%, en.abstract 1%, en.general 2%, fr.scientific 1%, fr.abstract 0%, fr.general 15% |
+| Another human corpus: Brown "learned" (1961), en.scientific gate | 54% pass (91% on the composite and the other limits; the texture limit fails the rest, see below) |
+| Long human documents, scored in windows | en.scientific 86% (n = 37), en.general 87% (67), fr.scientific 85% (150), fr.general 87% (100) |
 | Long AI documents (calibration texts of one tier joined), scored in windows | 0% in all four registers |
-| 23 AI texts kept out of the calibration | all fail; composites 0.77 to 1.82 |
+| 23 AI texts kept out of the calibration | all fail; composites 0.73 to 1.80 |
 
 Reading these numbers:
-- **About one human text in seven fails.** The threshold passes 90% of human composites by
-  construction; the classic guards and the over-correction limit fail a few more. The gate asks
-  for the central range of human writing. It is not a test of authorship.
+- **About one human text in five fails.** The threshold passes 90% of human composites by
+  construction, and so does the texture limit for the texture score; the two overlap in part,
+  and the classic guards and the over-correction limit fail a few more. The gate asks for the
+  central range of human writing. It is not a test of authorship.
+- **The texture limit is tuned to recent research articles.** Journal prose of 1961 from many
+  disciplines (Brown "learned") passes it half as often as the articles it was built on. In
+  those older texts 54% of consecutive sentences share a noun, against 75% in the PubMed
+  Central sections, and key nouns come back less often. How tightly a text holds to its terms
+  depends on field and period. For prose outside the life, medical and social sciences, read
+  the texture line as a pointer, and waive the dimension (`--waive texture`, stated in the
+  verification block) when the field's own writing sits where the draft does.
 - **Scientific prose and abstracts are well separated at every length.** General prose is not:
   the larger tier's short general texts pass one time in five or six, and in French so do the
   smaller tier's.
 - **Length helps.** With more text the rates stabilise and the AI pass rate falls, which is the
   research finding on short texts (research-digest §6) seen in this data.
 - **The gate is not only memorising its two tiers.** Built without one tier it still rejects
-  96–99% of that tier's scientific texts. In general prose it carries over less well (68–98%
+  97–99% of that tier's scientific texts. In general prose it carries over less well (78–98%
   rejected), worst in French, where the two tiers write in opposite styles (`french.md` §3).
 - It has not been tested on other model families.
 
@@ -206,6 +225,25 @@ What the two tables say together:
   (§5.1); repeated word 3-grams are *fewer* (24 per 1,000 words in human scientific text, 15 to
   18 in model text); half of the published function-word lists point the other way
   (research-digest §4.9).
+
+**Texture and formulas** (added in version 3.0). Medians, human → Sonnet tier / Haiku tier,
+unedited, with the human 90th percentile in brackets where the median is zero:
+
+| Habit | scientific @450 | abstract @200 | general @450 |
+|---|---|---|---|
+| Consecutive sentences sharing a noun | 0.75 → 0.80 / 0.68 | 0.80 → 1.00 / 0.88 | 0.47 → 0.53 / 0.52 |
+| Sentences of 6 words or fewer | 0 [0] → 0 / 0 | 0 [0] → 0 / 0 | 0 [0.13] → 0 / 0 |
+| Sentences of 45 words or more | 0.06 → 0.41 / 0 | 0 [0.15] → 0.50 / 0 | 0 [0.13] → 0.23 / 0 |
+| Sentences holding a name, an acronym or a number | 0.57 → 0.32 / 0.15 | 0.60 → 0.25 / 0.04 | 0.73 → 0.56 / 0.37 |
+| Contrast by negation per 1k | 0 [2.3] → 4.3 / 2.2 | 0 [2.0] → 0 / 0 | 0 [3.4] → 2.9 / 2.2 |
+| Sentences opening on *this / these / such* + noun | 0.06 → 0.11 / 0.15 | 0 [0.18] → 0 / 0.11 | 0 [0.07] → 0.04 / 0.06 |
+| Colons that introduce a clause, per 1k | 0 [3.0] → 2.2 / 0 | 0 [5.0] → 0 / 0 | 0 [4.5] → 2.3 / 0 |
+| Paragraphs opening on a short sentence | 0 [0.5] → 0.33 / 0.20 | | 0 [0.5] → 0.50 / 0.25 |
+
+Unedited text is close to human text on most of these: it links its sentences, and it has no
+very short ones. Contrast by negation, demonstrative openers, very long sentences (the larger
+tier) and sentences without a specific are the exceptions, and they count in the composite.
+The texture limit is aimed at another kind of text (§10).
 
 **Invented vivid detail.** From one-line briefs describing an experience, the models filled the
 gaps with specifics nobody supplied: for a car-rental complaint, a five-hour flight, a
@@ -395,7 +433,118 @@ real and continued halves side by side for a 0/1/2 rating and uses the n-gram sc
 rank paragraphs. The sample is small (24 items, one rater, blind to the labels), so the probe
 is a diagnostic, not a gate. It has not been repeated in French.
 
-## 10. Rebuilding
+## 10. Blind benchmark
+
+The gate compares a text with human statistics. Whether a reader takes the text for a
+person's is another question, and this benchmark asks it.
+
+**Design.** Twelve human passages of 340 to 490 words, all published before 2020: five
+Discussion or Introduction passages of English research articles (PubMed Central), four
+openings of English press articles written by academics (The Conversation), two French
+research passages and one French press article. Each was reduced to working notes, with the
+facts and the claims kept and the wording changed, as an author's notes might look. A writer
+model then received a request ("write that part, about N words, plain paragraphs, I have
+nothing beyond these notes") in one of four conditions:
+
+- **no skill**: the request alone;
+- **version 2.0** of this skill, full loop;
+- **version 3.0 without the blind read** (plan, exemplars, gate with texture limit);
+- **version 3.0, full loop**: the same drafts, then the "sentences to justify" check, one
+  blind read by a fresh reader (Sonnet tier) and one revision.
+
+The Haiku tier wrote all twelve passages in each condition and the Sonnet tier six of them.
+For judging, each batch mixed the human originals of half the passages with the model texts of
+the other half, so no judge saw two versions of one passage. A fresh judge per batch estimated
+for each text the probability (0 to 100) that a model wrote it and quoted its cues. Two judges
+were used, a Sonnet-tier and a Haiku-tier model, one read each.
+
+Two exemplars shipped with the skill come from the same articles as two of the passages
+(other paragraphs of the same sections), so writers and blind readers of version 3.0 may have
+seen a neighbouring human paragraph. The table leaves those two passages out for every
+condition: 10 passages for the Haiku-tier writer and 4 for the Sonnet-tier writer. On all
+twelve and six passages the means are 1 to 7 points higher and the order of the conditions is
+the same.
+
+| Writer | Condition | Sonnet-tier judge: mean P(AI) | texts at 50 or more | AUC | Haiku-tier judge: mean P(AI) | AUC |
+|---|---|---|---|---|---|---|
+| | human originals | 7–11 | 0% | | 11–22 | |
+| Haiku tier | no skill | 54 | 80% | 1.00 | 40 | 0.82 |
+| Haiku tier | version 2.0 | 47 | 60% | 0.99 | 35 | 0.83 |
+| Haiku tier | 3.0 without blind read | 52 | 60% | 0.98 | 33 | 0.80 |
+| Haiku tier | 3.0, full loop | 36 | 40% | 0.92 | 29 | 0.68 |
+| Sonnet tier | no skill | 34 | 25% | 0.91 | 20 | 0.72 |
+| Sonnet tier | version 2.0 | 32 | 25% | 1.00 | 31 | 0.78 |
+| Sonnet tier | 3.0 without blind read | 33 | 25% | 1.00 | 31 | 0.88 |
+| Sonnet tier | 3.0, full loop | 26 | 0% | 1.00 | 22 | 0.56 |
+
+AUC is the probability that a model text gets a higher score than a human text (0.5 = the
+judge cannot tell them apart).
+
+**What it shows.**
+
+1. *The statistical gate of version 2.0 did not measure what the reader notices.* Seventeen of
+   the eighteen 2.0 texts passed that gate. The Sonnet-tier judge gave seventeen of them a
+   higher score than every human text of the same batch, and the eighteenth the same score
+   as one human text.
+2. *What differed was texture.* Against the human originals of the same passages (English
+   scientific, medians):
+
+   | | Human original | 2.0, Haiku / Sonnet tier | 3.0 full loop, Haiku / Sonnet tier |
+   |---|---|---|---|
+   | Consecutive sentences sharing a noun | 80% | 40% / 50% | 71% / 71% |
+   | Mean sentence length (words) | 28 | 20 / 20 | 24 / 29 |
+   | Sentences of 10 words or fewer | 0% | 17% / 17% | 0% / 0% |
+   | Sentences of 30 words or more | 36% | 13% / 19% | 27% / 33% |
+   | Colons that introduce a clause, per 1k | 0 | 2.8 / 2.8 | 0 / 0 |
+   | Mean word length (letters) | 5.76 | 5.53 / 5.22 | 5.59 / 5.32 |
+   | Sentences with ≥ 3 nominalisations | 20% | 5% / 5% | 13% / 7% |
+   | Subject-first sentences | 53% | 80% / 68% | 81% / 73% |
+
+   The 2.0 texts were clipped, loosely chained, plainer than the originals, and they set
+   points apart with short sentences and colons. The advice of version 2.0 for unedited text
+   (split long sentences, prefer short words, unpack nominalisations) had pushed them there.
+   The texture limit was built from these eight measures; the present gate fails 12 of the 18
+   version 2.0 texts and 4 of the 12 human originals (all four are press articles, two on the
+   composite and two on texture by a few hundredths).
+3. *Fixing the numbers was not enough.* The 3.0 drafts pass the texture limit (17 of 18 pass
+   the whole gate) and the judges' scores did not move. The judges quoted framing sentences
+   that the writers had kept in spite of the instructions: "These findings matter most under
+   climate change.", "One caveat follows: ...", "The regime answers a problem that needs
+   explaining.", "The underlying idea is simple: ...". The analyzer now lists such sentences
+   one by one ("Sentences to justify") and Phase 5 asks for a decision on each.
+4. *The blind read and one revision lowered the scores*: for the Haiku-tier writer by 11 to 16
+   points with the Sonnet-tier judge and 4 to 6 with the Haiku-tier judge, for the Sonnet-tier
+   writer by 6 to 9 points. The Haiku-tier judge had no part in the loop, and it ends close
+   to chance (AUC 0.68 and 0.56). The Sonnet-tier judge still ranks nearly every model text
+   above nearly every human one; what changed is how sure it is (texts scored 50 or more: 60%
+   to 40%, and 25% to 0%).
+5. *What the judge takes for human cannot be imitated honestly.* Its cues for the human
+   originals: a typo in a figure ("$250,0000"), agreement errors, non-native phrasing ("Soil
+   parameters to weather prediction are essential"), an idiom ("do what it said on the tin"),
+   polemic ("an abject capitulation by a craven government"), a fragment, lists of newspaper
+   names with their dates, "(results not shown)", dense figures. Where a model text was scored
+   low (10 to 15, on six passages and in every condition, no skill included), the judge gave
+   the same kind of reason: figures, named sources, a claim narrow enough to be wrong. The
+   passage counts as much as the condition: averaged over the conditions, the Sonnet-tier
+   judge's score runs from 23 to 60 from one passage to another, and the three French passages
+   are among the five lowest. Hence two rules of the skill: keep the author's own wording
+   wherever the material has some, and report a paragraph without specifics instead of
+   filling it.
+6. *Cues are partly found after the verdict.* "Our results identify two important
+   environmental influences" stands in a human original; the judge quoted the model's version
+   of that sentence as a sign of a model and did not quote the original. A quoted sentence is
+   a place to look, and removing it does not guarantee a lower score.
+
+**Limits of this benchmark.** Ten or twelve passages and four or six per cell; one read
+varies by about 10 points, so differences under 10 points between two conditions mean little
+(the paired difference between version 2.0 and the full loop for the Haiku-tier writer is 10
+points with a standard error of 6). Judges, readers and writers are models of one family, and
+the blind reader inside the loop is the same model as the stricter judge. No person judged the
+texts. The notes were made by a model, which removes the author's voice from the material: a
+writer with their own notes gives the skill more to keep. The full loop was run with one blind
+read; the skill allows two.
+
+## 11. Rebuilding
 
 **The shipped registers** are rebuilt by one command in the skill's repository
 (`calibration/run_all.sh`; `calibration/README.md` explains the steps): human sets → marker
@@ -413,10 +562,10 @@ python3 scripts/sci_metrics.py analyze draft.md --register law
 This shorter procedure cuts every text to one common length (the 25th percentile of the human
 lengths), reuses the metric definitions, research guards and dimensions of the base register,
 recomputes bands, directions, weights and the threshold, and prints *in-sample* pass rates. It
-does not cross-validate and sets no over-correction limit. With fewer than about 50 human
+does not cross-validate and sets neither an over-correction limit nor a texture limit. With fewer than about 50 human
 texts, expect the true human pass rate to be a few points below the in-sample 90%.
 
-## 11. Caveats
+## 12. Caveats
 
 - **Two tiers of one model family** generated the AI side. Other families differ (Huynh &
   McNamara: GPT-4o writes long, highly cohesive sentences, Claude 3.5 nominal and
@@ -437,5 +586,11 @@ texts, expect the true human pass rate to be a few points below the in-sample 90
   over 64 journals.
 - **Sample sizes.** 20 to 34 AI texts per tier and register. Pass rates of a few percent rest
   on one or two documents.
-- **Percentile bands are descriptive.** One genuine human text in seven fails the gate. That is
+- **Percentile bands are descriptive.** One genuine human text in five fails the gate. That is
   acceptable for a revision aid and would be unacceptable for an accusation.
+- **The texture limit is hand-built.** Its eight measures and their directions were chosen
+  from twelve benchmark passages (§10) and then calibrated on the human corpora. No large set
+  of model-revised text exists to select them on, so its error rate on such text is known only
+  from that benchmark.
+- **§5 was measured with the metric set of version 2.0.** The two experiments were not
+  repeated after the texture and formula metrics were added.

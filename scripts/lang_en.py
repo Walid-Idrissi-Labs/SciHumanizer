@@ -306,6 +306,44 @@ PARTICIPIAL_EXCLUDE = {"including", "according", "regarding", "concerning", "fol
                        "excluding", "depending", "assuming", "notwithstanding", "barring", "pending", "owing",
                        "something", "nothing", "anything", "everything", "morning", "evening", "being"}
 
+# --- texture: how the text is cut into sentences and how the sentences hold together -----------------
+# Patterns that survive, or are created by, a model's own revision; all matched on normalised text.
+# Contrast made by denying an alternative nobody raised: "X, not Y", "not X but Y", "rather than Y",
+# "not just X" [R: Russell et al. 2025, expert list; Paech et al. 2025, 6.3x; P: Wikipedia field guide].
+CONTRAST_NEGATION = (r", not (?!only|just|merely|simply|least|to mention|all|every)|\bnot (?:\w+[ ,]+){1,8}?but\b|"
+                     r"\brather than\b|\binstead of\b|\bnot (?:only|just|merely|simply)\b")
+# Sentence relative that comments on the whole clause before it: ", which suggests ..." [R: Rallapalli
+# et al. 2026, Biber f_34]. It is what a model writes once ", suggesting ..." is ruled out.
+COMMENT_RELATIVE = r", which\b"
+DEMONSTRATIVE_OPENERS = {"this", "these", "such"}
+# A caveat restated as an instruction on how to read the result: "should be regarded as", "does not by
+# itself establish" [P: Wikipedia field guide, reported for mid-2026 models; found in this skill's own
+# earlier output at 9.5 per 1,000 words against 0 in the human texts it was compared with].
+CORRECTIVE_FRAMING = (r"\b(?:should|must|cannot|can|could|may|might|need to|needs to|has to|have to) (?:not |also |best |only |therefore |thus |still )?"
+                      r"be (?:regarded|treated|interpreted|read|seen|taken|understood|viewed) (?:as|with)\b|"
+                      r"\b(?:does|do|did) not (?:by itself |by themselves |in itself |on its own |alone |necessarily )?"
+                      r"(?:establish|mean|imply|prove|demonstrate)\b")
+# Announced structure at the head of a sentence: "First, ...", "The second is ...", "There are three ...".
+ENUMERATION_OPENER = (r"^(?:first(?:ly)?|second(?:ly)?|third(?:ly)?|finally|lastly),? |^the (?:first|second|third|other|last) "
+                      r"(?:\w+ )?(?:is|was|concerns)\b|^(?:there are|there were) (?:two|three|four|several) |"
+                      r"^(?:two|three|four) (?:\w+ ){1,3}(?:are|were|stand|follow)\b")
+# Verbs that need a mind, with a subject that has none: "the framework seeks", "the analysis struggles"
+# [R: Clark et al. 2026, all nine current models tested]. Conventional reporting verbs (show, suggest,
+# indicate, report, find) are left out on purpose: "the results suggest" is ordinary scientific prose.
+ANIMATE_VERBS = {"hope", "seek", "aim", "strive", "try", "want", "wish", "grapple", "wrestle", "struggle", "embrace",
+                 "insist", "refuse", "ignore", "forget", "remember", "misunderstand", "invite", "tackle", "navigate",
+                 "promise", "demand", "care", "worry", "decide", "learn", "teach", "attempt", "pretend", "dare",
+                 "hesitate", "confront", "celebrate", "champion", "whisper", "speak", "listen", "wait", "sit"}
+PERSON_NOUNS = {"author", "researcher", "participant", "patient", "people", "person", "student", "reader", "writer",
+                "scientist", "clinician", "physician", "doctor", "nurse", "teacher", "team", "group", "committee",
+                "government", "company", "firm", "user", "child", "woman", "man", "respondent", "subject", "worker",
+                "farmer", "family", "parent", "court", "party", "state", "country", "city", "agency", "minister",
+                "president", "investigator", "reviewer", "editor", "critic", "advocate", "voter", "citizen", "resident",
+                "community", "public", "population", "animal", "bird", "bat", "mother", "father", "employee", "manager",
+                "consumer", "customer", "driver", "player", "member", "official", "police", "army", "human", "individual",
+                "one", "many", "most", "some", "other", "those", "everyone", "anyone", "nobody", "who", "that", "which"}
+
+
 LEMMA_OVERRIDES = {}
 CLITIC_TAGS = {"n't": ("ADV", "not"), "'s": ("PRT", "'s"), "'re": ("AUX", "be"), "'m": ("AUX", "be"),
                "'ve": ("AUX", "have"), "'ll": ("MODAL", "will"), "'d": ("MODAL", "would")}

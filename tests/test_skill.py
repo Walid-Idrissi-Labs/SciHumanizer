@@ -44,6 +44,11 @@ def read(*parts):
 
 
 class SelfTests(unittest.TestCase):
+    def test_blind_read_selftest(self):
+        code, out, err = run("blind_read.py", "selftest")
+        self.assertEqual(code, 0, out[-2000:] + err)
+        self.assertIn("all checks passed", out)
+
     def test_analyzer_selftest(self):
         code, out, err = run("sci_metrics.py", "selftest")
         self.assertEqual(code, 0, out[-2000:] + err)
@@ -113,35 +118,57 @@ class Packaging(unittest.TestCase):
 
 
 class Examples(unittest.TestCase):
-    """The six cases of references/worked-example.md."""
+    """The seven cases of references/worked-example.md."""
 
-    FINAL = [   # folder, register, composite
-        ("A-rewrite-introduction-en", "scientific", 0.539),
-        ("B-lengthen-summary-en", "scientific", 0.288),
-        ("C-write-discussion-en", "scientific", 0.424),
-        ("D-rewrite-introduction-fr", "scientific", 0.269),
-        ("E-write-tribune-fr", "general", 0.369),
-        ("F-write-column-en", "general", 0.374),
+    FINAL = [   # folder, register, composite, passes the gate (A to F were written with version 2.0:
+                # all are within the composite, four fail the texture limit that version 3.0 added)
+        ("A-rewrite-introduction-en", "scientific", 0.537, True),
+        ("B-lengthen-summary-en", "scientific", 0.293, False),
+        ("C-write-discussion-en", "scientific", 0.430, False),
+        ("D-rewrite-introduction-fr", "scientific", 0.281, True),
+        ("E-write-tribune-fr", "general", 0.443, False),
+        ("F-write-column-en", "general", 0.430, False),
+        ("G-write-discussion-blind-read-en", "scientific", 0.430, True),
     ]
     UNEDITED = [    # file, register, composite
-        (("A-rewrite-introduction-en", "source.md"), "scientific", 1.574),
-        (("C-write-discussion-en", "unedited_larger_model.md"), "scientific", 1.477),
-        (("C-write-discussion-en", "unedited_smaller_model.md"), "scientific", 1.818),
-        (("D-rewrite-introduction-fr", "source.md"), "scientific", 1.134),
-        (("E-write-tribune-fr", "unedited_larger_model.md"), "general", 0.844),
-        (("E-write-tribune-fr", "unedited_smaller_model.md"), "general", 0.980),
-        (("F-write-column-en", "unedited_larger_model.md"), "general", 1.108),
-        (("F-write-column-en", "unedited_smaller_model.md"), "general", 1.572),
+        (("A-rewrite-introduction-en", "source.md"), "scientific", 1.560),
+        (("C-write-discussion-en", "unedited_larger_model.md"), "scientific", 1.444),
+        (("C-write-discussion-en", "unedited_smaller_model.md"), "scientific", 1.805),
+        (("D-rewrite-introduction-fr", "source.md"), "scientific", 1.204),
+        (("E-write-tribune-fr", "unedited_larger_model.md"), "general", 0.858),
+        (("E-write-tribune-fr", "unedited_smaller_model.md"), "general", 0.981),
+        (("F-write-column-en", "unedited_larger_model.md"), "general", 1.131),
+        (("F-write-column-en", "unedited_smaller_model.md"), "general", 1.528),
     ]
 
-    def test_final_texts_pass(self):
-        for folder, register, composite in self.FINAL:
+    def test_final_texts(self):
+        for folder, register, composite, passes in self.FINAL:
             name = "draft_v2.md" if folder.startswith("B-") else "final.md"
             ev = gate(ex(folder, name), register)["evaluation"]
-            self.assertTrue(ev["gate_pass"], folder)
             self.assertAlmostEqual(ev["composite"], composite, delta=TOLERANCE, msg=folder)
             self.assertLessEqual(ev["composite"], ev["composite_threshold"], folder)
             self.assertLessEqual(ev["overcorrection"], ev["overcorrection_limit"], folder)
+            self.assertEqual(ev["texture"] <= ev["texture_limit"], passes, folder)
+            self.assertEqual(ev["gate_pass"], passes, folder)
+
+    def test_blind_read_example(self):
+        g = "G-write-discussion-blind-read-en"
+        ev = gate(ex(g, "draft_blind1.md"), "scientific")["evaluation"]
+        self.assertTrue(ev["gate_pass"])     # the draft a reader put at 82 passes all four conditions
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = os.path.join(tmp, "draft.md")
+            with open(draft, "w", encoding="utf-8") as fh:
+                fh.write(read("examples", g, "draft_blind1.md"))
+            rc, out, err = run("blind_read.py", "pack", draft, "--register", "scientific")
+            self.assertEqual(rc, 0, err[-600:])
+            with open(draft[:-3] + ".blind.key.json", encoding="utf-8") as fh:
+                key = json.load(fh)
+            with open(draft[:-3] + ".blind.txt", encoding="utf-8") as fh:
+                pack = fh.read()
+        kinds = [v[0] for v in key.values()]
+        self.assertEqual((kinds.count("draft"), kinds.count("human")), (2, 5))
+        self.assertEqual(pack.count("=== T"), len(key))
+        self.assertNotIn("en-sci", pack)    # nothing in the batch says which excerpt is which
 
     def test_unedited_texts_fail(self):
         for parts, register, composite in self.UNEDITED:
@@ -188,7 +215,8 @@ class Examples(unittest.TestCase):
                      (ex(c, "brief.md"), ex(c, "final.md"), "--write"),
                      (ex(d, "source.md"), ex(d, "final.md"), "--facts", ex(d, "user_facts.md")),
                      (ex("E-write-tribune-fr", "brief.md"), ex("E-write-tribune-fr", "final.md"), "--write"),
-                     (ex("F-write-column-en", "brief.md"), ex("F-write-column-en", "final.md"), "--write")):
+                     (ex("F-write-column-en", "brief.md"), ex("F-write-column-en", "final.md"), "--write"),
+                     (ex("G-write-discussion-blind-read-en", "notes.md"), ex("G-write-discussion-blind-read-en", "final.md"), "--write")):
             rc, out, err = run("fact_ledger.py", *args)
             self.assertEqual(rc, 0, out[:600])
             self.assertIn("verdict: OK", out)
@@ -229,9 +257,9 @@ class Readme(unittest.TestCase):
     def test_readme_passes_its_own_gate(self):
         for name, register in (("README.md", "general"), ("README.fr.md", "general")):
             ev = gate(os.path.join(REPO, name), register)["evaluation"]
-            self.assertTrue(ev["gate_pass"], "%s: composite %.3f against %.3f, classic %s, over-correction %.2f (limit %.2f)" % (
-                name, ev["composite"], ev["composite_threshold"], ev["classic_violations"],
-                ev["overcorrection"], ev["overcorrection_limit"]))
+            self.assertTrue(ev["gate_pass"], "%s: composite %.3f against %.3f, texture %.2f (limit %.2f), classic %s, over-correction %.2f (limit %.2f)" % (
+                name, ev["composite"], ev["composite_threshold"], ev["texture"], ev["texture_limit"],
+                ev["classic_violations"], ev["overcorrection"], ev["overcorrection_limit"]))
 
 
 if __name__ == "__main__":

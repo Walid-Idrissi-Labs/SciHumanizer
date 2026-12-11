@@ -1,0 +1,9 @@
+Blind read: draft 82 (part 2 85, part 1 80); human excerpts 8-18, mean 13  ->  PICKED OUT
+(probability, 0-100, that a model wrote it, as estimated by one fresh reader; a single read varies by about 10 points)
+  part 2: "One caveat follows: the crop improvements that recently raised rainfed yields may come with greater vulnerability to drought."  <- Tidy signposted caveat, polished synthesis
+  part 2: "These findings matter most under climate change."  <- Generic framing sentence typical of model prose
+  part 2: "so production records alone may understate the constraint"  <- Smooth explanatory hedge added
+  part 1: "Our findings point to two environmental influences, and the second was climate variability"  <- Awkward restructuring that mentions only the second item, as if rewritten
+  part 1: "so that any combination of dry conditions and extreme heat limits rainfed agriculture"  <- Neat summarizing closure
+  part 1: "this limit could easily go unseen in them"  <- Polished explanatory flourish
+read as human (keep): "(results not shown)"

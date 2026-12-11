@@ -1,16 +1,16 @@
 
 === en.scientific | human n=145 | AI {'Sonnet tier': 30, 'Haiku tier': 30} | lengths [150, 200, 300, 450, 600, 750, 900]
-length    threshold  human pass   AI pass   per tier                              composite: human p50 / AI p10
-   150      0.649        86%         2%   Sonnet tier 1%, Haiku tier 3%          0.39 / 0.76
-   200      0.673        87%         2%   Sonnet tier 2%, Haiku tier 1%          0.40 / 0.89
-   300      0.650        86%         0%   Sonnet tier 0%, Haiku tier 0%          0.41 / 0.98
-   450      0.660        86%         0%   Sonnet tier 0%, Haiku tier 0%          0.42 / 1.06
-   600      0.672        84%         0%   Sonnet tier 0%, Haiku tier 0%          0.41 / 1.22
-   750      0.664        84%         0%   Sonnet tier 0%, Haiku tier 0%          0.40 / 1.24
-   900      0.676        85%         0%   Sonnet tier 0%, Haiku tier 0%          0.41 / 1.26
-leave-one-tier-out AI pass: {'Sonnet tier': 0.02, 'Haiku tier': 0.019} | other human sets pass: {'H_scibrown': 0.91}
-profile Sonnet tier: marker words 16%, punctuation 11%, specificity 11%, word variety 10%, content-word variety 9%, function words 9%, grammatical glue 7%, modifiers 7%, sentence length 6%, word length 4%, verb style 3%, nominal style 2%
-profile Haiku tier: marker words 17%, specificity 11%, punctuation 10%, word length 9%, grammatical glue 9%, function words 7%, verb style 7%, word variety 5%, modifiers 4%, stance 3%, openers 3%, nominal style 3%, padding 3%, paragraphs 3%
+length    threshold  texture  human pass   AI pass   per tier                              composite: human p50 / AI p10
+   150      0.638    0.788        79%         2%   Sonnet tier 1%, Haiku tier 2%          0.40 / 0.76
+   200      0.644    0.793        79%         1%   Sonnet tier 2%, Haiku tier 0%          0.40 / 0.87
+   300      0.651    0.813        79%         0%   Sonnet tier 0%, Haiku tier 0%          0.42 / 0.96
+   450      0.647    0.784        78%         0%   Sonnet tier 0%, Haiku tier 0%          0.42 / 1.08
+   600      0.666    0.820        76%         0%   Sonnet tier 0%, Haiku tier 0%          0.41 / 1.23
+   750      0.660    0.733        76%         0%   Sonnet tier 0%, Haiku tier 0%          0.41 / 1.24
+   900      0.684    0.775        78%         0%   Sonnet tier 0%, Haiku tier 0%          0.42 / 1.24
+leave-one-tier-out AI pass: {'Sonnet tier': 0.018, 'Haiku tier': 0.013} | other human sets pass: {'H_scibrown': 0.537}
+profile Sonnet tier: marker words 15%, punctuation 10%, word variety 9%, specificity 9%, content-word variety 9%, function words 8%, grammatical glue 7%, modifiers 6%, sentence length 5%, texture 5%, rhetorical formulas 5%, word length 4%, verb style 3%
+profile Haiku tier: marker words 17%, specificity 10%, punctuation 10%, word length 9%, grammatical glue 9%, function words 7%, verb style 7%, word variety 5%, rhetorical formulas 4%, modifiers 3%, stance 3%, openers 3%, nominal style 3%, padding 3%, paragraphs 3%
 growth (new content words / new specifics per 100 added words, human): 150+: content p10 25.0 p50 36.1, specifics p50 1.9; 200+: content p10 22.4 p50 33.3, specifics p50 3.0; 300+: content p10 22.4 p50 30.1, specifics p50 2.2; 450+: content p10 18.6 p50 27.0, specifics p50 2.1; 600+: content p10 14.7 p50 24.6, specifics p50 1.4
 metric                                       AUC per tier            dir gate  cls  human p10/p50/p90 @450   AI p50 per tier
 lexical.content_mattr25                      0.93 0.70                 +    Y       0.846/0.899/0.937        0.952 0.921  [content-word variety]
@@ -40,16 +40,28 @@ paragraphs.para_sents_cv                     0.43 0.35                 -    Y   
 punctuation.punct_entropy_nodash             0.08 0.15                 -    Y       0.337/0.469/0.611        0.31 0.333  [punctuation]
 punctuation.per1k.parenthesis                0.11 0.13                 -    Y       0/6.8/23.4               0 0  [punctuation]
 punctuation.nonbasic_share_nodash            0.15 0.14                 -    Y    Y  0.0192/0.107/0.291       0.021 0  [punctuation]
+texture.contrast_negation_per1k              0.83 0.64                 +    Y       0/0/2.31                 4.32 2.16  [rhetorical formulas]
+texture.demonstrative_opener_share           0.70 0.82                 +    Y       0/0.056/0.133            0.113 0.146  [rhetorical formulas]
 rhythm.sent_len_cv                           0.45 0.30                 -    Y    Y  0.293/0.38/0.48          0.355 0.332  [rhythm]
 rhythm.masd_norm                             0.56 0.34                 -    Y       0.295/0.448/0.585        0.457 0.39  [rhythm]
 rhythm.long_share                            0.94 0.22               +/-    Y       0.121/0.333/0.615        0.773 0.15  [sentence length]
 punctuation.comma_per_sentence               0.93 0.30               +/-    Y       0.804/1.41/2.23          2.92 1  [sentence length]
 rhythm.sent_len_mean                         0.92 0.21               +/-    Y       20.8/26.4/34.7           41.5 21.9  [sentence length]
+texture.very_long_share                      0.91 0.22               +/-    Y       0/0.059/0.25             0.408 0  [sentence length]
+texture.specific_sentence_share              0.20 0.12                 -    Y       0.234/0.571/0.863        0.321 0.15  [specificity]
 pos.specificity_pct                          0.12 0.12                 -    Y       1.58/5.81/13.2           1.38 1.11  [specificity]
 pos.propn_pct                                0.20 0.18                 -    Y       0.44/2.81/7.55           0.59 0.325  [specificity]
 pos.num_pct                                  0.25 0.21                 -    Y       0.22/1.3/4.36            0.455 0.34  [specificity]
 stance.self_mention_per1k                    0.43 0.30                 -    Y       0/4.37/16.5              3.28 0  [stance]
 stance.hedges_per1k                          0.58 0.65                 +    Y       0/6.7/16.9               8.6 11.2  [stance]
+texture.para_first_short_share               0.74 0.60                 +    Y       0/0/0.5                  0.333 0.2  [texture]
+texture.density_sd                           0.28 0.41               +/-    Y       0.0527/0.0745/0.1        0.0614 0.0727  [texture]
+texture.word_len_sd                          0.30 0.61               +/-    Y       0.422/0.592/0.778        0.474 0.652  [texture]
+texture.noun_repeat_share                    0.34 0.58               +/-    Y       0.288/0.424/0.577        0.372 0.493  [texture]
+texture.colon_clause_per1k                   0.64 0.45                 +    Y       0/0/2.98                 2.19 0  [texture]
+texture.noun_link_share                      0.53 0.40                 -    Y       0.5/0.75/1               0.8 0.677  [texture]
+texture.punch_share                          0.57 0.52                 +    Y       0/0/0.0548               0 0  [texture]
+texture.very_short_share                     0.54 0.51                 +    Y       0/0/0                    0 0  [texture]
 pos.verb_pct                                 0.80 0.85                 +    Y       8.03/10.3/12.5           12.4 12.8  [verb style]
 structure.passive_sentence_share             0.62 0.18                 -    Y       0.137/0.286/0.49         0.357 0.14  [verb style]
 lexical.word_len_mean                        0.87 0.99                 +    Y       5.36/5.67/6.05           6.06 6.63  [word length]
@@ -77,6 +89,11 @@ padding.double_hedge_per1k                   0.49 0.56                 +        
 padding.metadiscourse_per1k                  0.49 0.48                 +         Y  0/0/0                    0 0  [padding]
 lexical.repeated_3gram_per1k                 0.29 0.40                 +            6.69/24.2/62.7           15.3 18.2  [repetition; contradicts research guard]
 lexical.repeated_frame_share                 0.40 0.48                 +         Y  0/0/0.143                0 0  [repetition]
+texture.comment_relative_per1k               0.40 0.33                 +            0/0/4.54                 0 0  [rhetorical formulas; contradicts research guard]
+texture.enumeration_per1k                    0.44 0.49                 +            0/0/2.27                 0 0  [rhetorical formulas]
+texture.animate_verb_per1k                   0.47 0.45                 +            0/0/4.53                 0 0  [rhetorical formulas]
+texture.corrective_framing_per1k             0.52 0.49                 +            0/0/0                    0 0  [rhetorical formulas]
+texture.generic_close_share                  0.52 0.48                 +            0/0.333/0.9              0.333 0.25  [rhetorical formulas]
 rhythm.uniform_run_max                       0.38 0.64                 +         Y  2/3/5                    3 4  [rhythm]
 rhythm.short_share                           0.53 0.52                 +            0/0/0.111                0 0.044  [sentence length]
 pos.comparative_per1k                        0.61 0.44                 +            3.2/9.97/22.7            12.9 6.69  [stance]
@@ -88,13 +105,13 @@ stock.stock_per1k                            0.47 0.53                 +        
 document.paragraph_wrapup_share              0.49 0.53                 +         Y  0/0/0                    0 0  [stock phrasing]
 
 === en.abstract | human n=86 | AI {'Sonnet tier': 20, 'Haiku tier': 20} | lengths [150, 200, 300]
-length    threshold  human pass   AI pass   per tier                              composite: human p50 / AI p10
-   150      0.689        86%         0%   Sonnet tier 0%, Haiku tier 0%          0.45 / 1.07
-   200      0.751        86%         0%   Sonnet tier 0%, Haiku tier 0%          0.47 / 1.15
-   300      0.778        85%         0%   Sonnet tier 0%, Haiku tier 0%          0.47 / 1.23
-leave-one-tier-out AI pass: {'Sonnet tier': 0.093, 'Haiku tier': 0.017} | other human sets pass: {}
-profile Sonnet tier: punctuation 14%, specificity 13%, sentence length 13%, marker words 12%, grammatical glue 9%, padding 6%, content-word variety 6%, word variety 5%, word length 5%, rhythm 4%, function words 4%, nominal style 4%, modifiers 4%
-profile Haiku tier: marker words 17%, grammatical glue 15%, word length 12%, specificity 10%, function words 8%, padding 7%, punctuation 6%, verb style 6%, openers 4%, word variety 4%
+length    threshold  texture  human pass   AI pass   per tier                              composite: human p50 / AI p10
+   150      0.649    0.758        78%         0%   Sonnet tier 0%, Haiku tier 0%          0.44 / 1.07
+   200      0.729    0.850        77%         0%   Sonnet tier 0%, Haiku tier 0%          0.45 / 1.15
+   300      0.763    0.779        78%         0%   Sonnet tier 0%, Haiku tier 0%          0.47 / 1.24
+leave-one-tier-out AI pass: {'Sonnet tier': 0.093, 'Haiku tier': 0.01} | other human sets pass: {}
+profile Sonnet tier: punctuation 13%, sentence length 12%, marker words 11%, specificity 10%, grammatical glue 8%, padding 6%, content-word variety 6%, word variety 5%, word length 5%, rhythm 4%, function words 4%, nominal style 4%, texture 4%, modifiers 3%, rhetorical formulas 2%
+profile Haiku tier: marker words 17%, grammatical glue 15%, word length 12%, specificity 9%, function words 8%, padding 7%, punctuation 6%, verb style 6%, openers 4%, word variety 4%, rhetorical formulas 2%
 growth (new content words / new specifics per 100 added words, human): 150+: content p10 22.6 p50 36.4, specifics p50 1.7; 200+: content p10 24.0 p50 36.2, specifics p50 0.0
 metric                                       AUC per tier            dir gate  cls  human p10/p50/p90 @200   AI p50 per tier
 lexical.content_mattr25                      0.77 0.63                 +    Y       0.857/0.906/0.939        0.938 0.92  [content-word variety]
@@ -126,16 +143,27 @@ stock.triad_lists_per1k                      0.71 0.72                 +    Y   
 punctuation.punct_entropy_nodash             0.06 0.16                 -    Y       0.327/0.476/0.581        0.286 0.33  [punctuation]
 punctuation.nonbasic_share_nodash            0.09 0.13                 -    Y    Y  0/0.133/0.269            0 0  [punctuation]
 punctuation.per1k.parenthesis                0.12 0.12                 -    Y       0/9.57/23.8              0 0  [punctuation]
+texture.demonstrative_opener_share           0.44 0.82                 +    Y       0/0/0.18                 0 0.105  [rhetorical formulas]
+texture.contrast_negation_per1k              0.71 0.47                 +    Y       0/0/1.97                 0 0  [rhetorical formulas]
 rhythm.sent_len_cv                           0.15 0.29                 -    Y    Y  0.2/0.314/0.428          0.194 0.261  [rhythm]
 rhythm.masd_norm                             0.20 0.33                 -    Y       0.223/0.353/0.586        0.244 0.296  [rhythm]
 rhythm.uniform_run_max                       0.54 0.71                 +    Y    Y  2/3/4                    3 3  [rhythm]
 rhythm.sent_len_mean                         0.98 0.16               +/-    Y       19.5/25.1/31.1           44 20.1  [sentence length]
+texture.very_long_share                      0.97 0.38                 +    Y       0/0/0.153                0.5 0  [sentence length]
 rhythm.long_share                            0.96 0.12               +/-    Y       0/0.286/0.667            1 0  [sentence length]
 punctuation.comma_per_sentence               0.95 0.36                 +    Y       0.5/0.88/1.76            2.55 0.7  [sentence length]
 pos.specificity_pct                          0.10 0.09                 -    Y       1.62/4.95/12.8           0.77 0.245  [specificity]
+texture.specific_sentence_share              0.24 0.10                 -    Y       0.222/0.6/1              0.25 0.0415  [specificity]
 pos.num_pct                                  0.17 0.18                 -    Y       0/1.18/3.69              0 0  [specificity]
 pos.propn_pct                                0.28 0.20                 -    Y       0/1.54/5.92              0.495 0  [specificity]
 pos.comparative_per1k                        0.52 0.31                 -    Y       0/5.38/15.7              5.34 0  [stance]
+texture.noun_link_share                      0.84 0.59                 -    Y       0.5/0.8/1                1 0.882  [texture; contradicts research guard]
+texture.density_sd                           0.19 0.42               +/-    Y       0.0459/0.0669/0.0949     0.0385 0.0576  [texture]
+texture.word_len_sd                          0.24 0.57               +/-    Y       0.361/0.548/0.835        0.368 0.595  [texture]
+texture.noun_repeat_share                    0.52 0.71               +/-    Y       0.16/0.312/0.5           0.331 0.411  [texture]
+texture.colon_clause_per1k                   0.43 0.52                 +    Y       0/0/5.01                 0 0  [texture]
+texture.very_short_share                     0.49 0.49                 +    Y       0/0/0                    0 0  [texture]
+texture.punch_share                          0.49 0.49                 +    Y       0/0/0                    0 0  [texture]
 pos.verb_pct                                 0.67 0.83                 +    Y       7.72/11.7/15.7           13 15.4  [verb style]
 structure.passive_sentence_share             0.58 0.18                 -    Y       0/0.222/0.571            0.225 0  [verb style]
 lexical.word_len_mean                        0.90 1.00                 +    Y       5.1/5.65/6.07            6.2 7.03  [word length]
@@ -159,6 +187,10 @@ padding.metadiscourse_per1k                  0.50 0.50                 +        
 padding.double_hedge_per1k                   0.50 0.50                 +         Y  0/0/0                    0 0  [padding]
 lexical.repeated_3gram_per1k                 0.42 0.43                 +            0/12.3/42.8              10.2 12.5  [repetition]
 lexical.repeated_frame_share                 0.47 0.53                 +         Y  0/0/0                    0 0  [repetition]
+texture.comment_relative_per1k               0.43 0.37                 +            0/0/9.71                 0 0  [rhetorical formulas]
+texture.animate_verb_per1k                   0.49 0.55                 +            0/0/6.52                 0 0  [rhetorical formulas]
+texture.enumeration_per1k                    0.48 0.47                 +            0/0/0                    0 0  [rhetorical formulas]
+texture.corrective_framing_per1k             0.50 0.50                 +            0/0/0                    0 0  [rhetorical formulas]
 rhythm.short_share                           0.38 0.41                 -            0/0/0.125                0 0  [sentence length]
 stance.self_mention_per1k                    0.55 0.41                 -            5.34/22/33.6             21.7 15.3  [stance]
 stance.hedges_per1k                          0.48 0.55                 +            0/0/9.96                 0 0  [stance]
@@ -170,17 +202,17 @@ document.paragraph_wrapup_share              0.49 0.49                 +        
 stock.significance_echo_per1k                0.50 0.50                 +         Y  0/0/0                    0 0  [stock phrasing]
 
 === en.general | human n=652 | AI {'Sonnet tier': 34, 'Haiku tier': 34} | lengths [150, 200, 300, 450, 600, 750, 900]
-length    threshold  human pass   AI pass   per tier                              composite: human p50 / AI p10
-   150      0.629        87%        12%   Sonnet tier 19%, Haiku tier 5%         0.39 / 0.59
-   200      0.643        87%        10%   Sonnet tier 17%, Haiku tier 2%         0.39 / 0.65
-   300      0.645        87%         8%   Sonnet tier 14%, Haiku tier 2%         0.39 / 0.71
-   450      0.649        87%         7%   Sonnet tier 15%, Haiku tier 0%         0.40 / 0.78
-   600      0.677        88%         4%   Sonnet tier 9%, Haiku tier 0%          0.41 / 0.86
-   750      0.666        88%         3%   Sonnet tier 6%, Haiku tier 0%          0.40 / 0.88
-   900      0.669        87%         4%   Sonnet tier 6%, Haiku tier 0%          0.40 / 0.89
-leave-one-tier-out AI pass: {'Sonnet tier': 0.199, 'Haiku tier': 0.017} | other human sets pass: {}
-profile Sonnet tier: grammatical glue 13%, marker words 12%, specificity 12%, function words 9%, punctuation 8%, word variety 8%, modifiers 8%, verb style 7%, sentence length 6%, stance 4%, openers 3%, padding 3%, word length 3%, paragraphs 2%
-profile Haiku tier: marker words 13%, grammatical glue 11%, specificity 9%, function words 9%, punctuation 7%, modifiers 7%, word length 6%, verb style 6%, word variety 6%, padding 6%, openers 5%, rhythm 3%, stance 3%, nominal style 2%, paragraphs 2%, content-word variety 2%
+length    threshold  texture  human pass   AI pass   per tier                              composite: human p50 / AI p10
+   150      0.603    0.863        79%        11%   Sonnet tier 16%, Haiku tier 5%         0.39 / 0.57
+   200      0.624    0.863        79%         7%   Sonnet tier 11%, Haiku tier 2%         0.40 / 0.63
+   300      0.636    0.829        79%         6%   Sonnet tier 9%, Haiku tier 2%          0.39 / 0.71
+   450      0.637    0.907        79%         5%   Sonnet tier 10%, Haiku tier 0%         0.41 / 0.78
+   600      0.678    1.104        80%         2%   Sonnet tier 3%, Haiku tier 0%          0.43 / 0.89
+   750      0.667    1.014        79%         2%   Sonnet tier 3%, Haiku tier 0%          0.42 / 0.90
+   900      0.680    0.981        79%         2%   Sonnet tier 3%, Haiku tier 0%          0.42 / 0.91
+leave-one-tier-out AI pass: {'Sonnet tier': 0.123, 'Haiku tier': 0.017} | other human sets pass: {}
+profile Sonnet tier: grammatical glue 12%, marker words 11%, specificity 8%, function words 8%, punctuation 7%, word variety 7%, modifiers 7%, texture 6%, verb style 6%, sentence length 5%, rhetorical formulas 4%, stance 4%, openers 3%, padding 3%, word length 2%, paragraphs 2%
+profile Haiku tier: marker words 12%, grammatical glue 11%, function words 8%, specificity 8%, punctuation 7%, modifiers 6%, word length 6%, verb style 6%, word variety 5%, padding 5%, openers 4%, rhetorical formulas 3%, rhythm 3%, stance 3%, nominal style 2%, paragraphs 2%, content-word variety 2%
 growth (new content words / new specifics per 100 added words, human): 150+: content p10 27.8 p50 37.5, specifics p50 5.6; 200+: content p10 27.1 p50 36.0, specifics p50 6.1; 300+: content p10 24.8 p50 32.9, specifics p50 5.4; 450+: content p10 21.8 p50 30.7, specifics p50 5.0; 600+: content p10 20.7 p50 29.2, specifics p50 4.3; 750+: content p10 18.2 p50 28.2, specifics p50 3.5
 metric                                       AUC per tier            dir gate  cls  human p10/p50/p90 @450   AI p50 per tier
 lexical.content_mattr25                      0.75 0.48                 +    Y       0.874/0.93/0.965         0.96 0.931  [content-word variety]
@@ -214,18 +246,30 @@ punctuation.nonbasic_share_nodash            0.27 0.18                 -    Y   
 punctuation.punct_entropy_nodash             0.20 0.19                 -    Y       0.379/0.505/0.633        0.399 0.381  [punctuation]
 punctuation.per1k.parenthesis                0.27 0.35                 -    Y       0/2.14/8.88              0 0  [punctuation]
 lexical.repeated_frame_share                 0.44 0.67                 +    Y    Y  0/0/0.167                0 0.091  [repetition]
+texture.contrast_negation_per1k              0.71 0.66                 +    Y       0/0/3.38                 2.89 2.21  [rhetorical formulas]
+texture.demonstrative_opener_share           0.64 0.70                 +    Y       0/0/0.071                0.043 0.061  [rhetorical formulas]
 rhythm.uniform_run_max                       0.32 0.66                 +    Y    Y  2/3/4                    2 4  [rhythm; contradicts research guard]
 rhythm.sent_len_cv                           0.50 0.34                 -    Y    Y  0.333/0.442/0.602        0.442 0.386  [rhythm]
 rhythm.masd_norm                             0.61 0.34                 -    Y       0.363/0.498/0.689        0.571 0.429  [rhythm]
 rhythm.long_share                            0.87 0.20               +/-    Y       0.048/0.19/0.438         0.6 0.083  [sentence length]
 punctuation.comma_per_sentence               0.85 0.32               +/-    Y       0.67/1.18/2              2.17 0.87  [sentence length]
 rhythm.sent_len_mean                         0.84 0.21               +/-    Y       16.8/21.8/28.7           33.3 17.9  [sentence length]
+texture.very_long_share                      0.82 0.29               +/-    Y       0/0/0.133                0.231 0  [sentence length]
 rhythm.short_share                           0.41 0.65                 +    Y       0/0.111/0.269            0.062 0.192  [sentence length]
 pos.specificity_pct                          0.16 0.14                 -    Y       3.14/10.9/21.6           4.07 3.44  [specificity]
 pos.propn_pct                                0.16 0.15                 -    Y       1.72/8.18/17.2           2 2.03  [specificity]
+texture.specific_sentence_share              0.33 0.16                 -    Y       0.333/0.733/0.957        0.562 0.372  [specificity]
 pos.num_pct                                  0.36 0.29                 -    Y       0.61/1.9/5.27            1.32 0.67  [specificity]
 pos.comparative_per1k                        0.74 0.68                 +    Y       2.24/8.99/20.1           17.2 13.2  [stance]
 stance.hedges_per1k                          0.58 0.65                 +    Y       0/4.43/12.9              6.54 8.79  [stance]
+texture.para_first_short_share               0.81 0.66                 +    Y       0/0/0.5                  0.5 0.25  [texture]
+texture.noun_repeat_share                    0.45 0.75               +/-    Y       0.139/0.292/0.445        0.27 0.444  [texture]
+texture.word_len_sd                          0.37 0.75               +/-    Y       0.415/0.573/0.785        0.484 0.707  [texture]
+texture.density_sd                           0.34 0.59               +/-    Y       0.0611/0.0858/0.115      0.0753 0.0911  [texture]
+texture.colon_clause_per1k                   0.65 0.45                 +    Y       0/0/4.46                 2.27 0  [texture]
+texture.punch_share                          0.55 0.39                 +    Y       0/0/0.083                0 0  [texture]
+texture.very_short_share                     0.45 0.51                 +    Y       0/0/0.125                0 0  [texture]
+texture.noun_link_share                      0.54 0.51                 -    Y       0.2/0.471/0.75           0.526 0.515  [texture]
 pos.verb_pct                                 0.77 0.81                 +    Y       7.76/10.4/13             12.5 12.8  [verb style]
 structure.passive_sentence_share             0.33 0.22                 -    Y       0.0674/0.214/0.421       0.125 0.087  [verb style]
 lexical.word_len_mean                        0.66 0.95                 +    Y       4.51/4.95/5.37           5.36 5.97  [word length]
@@ -249,6 +293,11 @@ padding.restatement_share                    0.43 0.54                 +        
 padding.metadiscourse_per1k                  0.52 0.47                 +         Y  0/0/0                    0 0  [padding]
 padding.double_hedge_per1k                   0.49 0.49                 +         Y  0/0/0                    0 0  [padding]
 lexical.repeated_3gram_per1k                 0.32 0.51                 +            2.23/11/33.9             6.38 13.3  [repetition; contradicts research guard]
+texture.animate_verb_per1k                   0.64 0.60                 +            0/0/3.25                 2.25 0  [rhetorical formulas]
+texture.generic_close_share                  0.59 0.63                 +            0/0.25/0.667             0.333 0.4  [rhetorical formulas]
+texture.comment_relative_per1k               0.59 0.45                 +            0/0/3.32                 2.11 0  [rhetorical formulas]
+texture.enumeration_per1k                    0.49 0.47                 +            0/0/0                    0 0  [rhetorical formulas]
+texture.corrective_framing_per1k             0.50 0.50                 +            0/0/0                    0 0  [rhetorical formulas]
 stance.attitude_per1k                        0.62 0.57                 -            0/0/2.45                 0 0  [stance]
 stance.self_mention_per1k                    0.42 0.38                 -            0/3.58/24.2              0 0  [stance]
 stance.stance_per1k                          0.52 0.53                 -         Y  2.71/13.6/38.1           13.1 15.6  [stance]

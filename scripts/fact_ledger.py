@@ -210,6 +210,19 @@ def derivation(key, source_keys):
     return found[:3]
 
 
+def kept_sentences(src, dft, lang):
+    """How many sentences of the source stand in the draft nearly as they were (at least 85% of the
+    words, in order). When the source is the user's own writing, a rewrite should leave most of it
+    alone: a model's polish moves text toward model text (research-digest section 10)."""
+    import difflib
+    words = lambda s: [w.lower() for w in T.raw_tokens(s["text"])]
+    a = [words(s) for s in T.Doc(src, lang).sentences]
+    b = [words(s) for s in T.Doc(dft, lang).sentences]
+    kept = sum(1 for x in a if x and any(difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() >= 0.85 for y in b
+                                         if 0.6 <= len(y) / len(x) <= 1.6))
+    return [kept, len(a)]
+
+
 def ledger(src, dft, facts="", lang=None, write=False, protect=()):
     lang = lang or T.detect_lang(src)
     lp = T.pack(lang)
@@ -289,6 +302,7 @@ def ledger(src, dft, facts="", lang=None, write=False, protect=()):
             "number_mentions_changed": num_recount,
             "number_words_missing": {k: [v, cs.get(k, "")] for k, v in word_missing.items()},
             "number_words_added": {k: [v, cd.get(k, "")] for k, v in word_added.items()},
+            "sentences_kept": None if write else kept_sentences(src, dft, lang),
             "hard_fail": hard}
 
 
@@ -343,6 +357,11 @@ def main():
     print("- certainty: " + "; ".join("%s %s->%s per1k" % (k, v["source_per1k"], v["draft_per1k"]) for k, v in res["certainty"].items()))
     for w in res["warnings"]:
         print("  WARNING: " + w)
+    if res["sentences_kept"]:
+        k, n = res["sentences_kept"]
+        print("- sentences of the source kept as written: %d of %d (%.0f%%). If the source is the user's own "
+              "writing, every changed sentence needs a reason (an error, a listed pattern, unclear meaning)." % (
+                  k, n, 100.0 * k / n if n else 0))
     return 1 if res["hard_fail"] else 0
 
 
